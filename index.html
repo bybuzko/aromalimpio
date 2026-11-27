@@ -115,7 +115,7 @@
     .tpl-desc { font-size: 0.76rem; color: var(--muted); }
 
     .field { margin-bottom: 16px; }
-    .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .field label { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
     select, input[type="text"] {
       width: 100%;
       padding: 12px 14px;
@@ -127,6 +127,12 @@
       outline: none;
     }
     select:focus, input[type="text"]:focus { border-color: var(--primary); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
 
     .motion-controls {
       display: grid;
@@ -269,7 +275,26 @@
       <input type="text" id="inputTag" value="PRECIO DE CONTADO" maxlength="28">
     </div>
 
-    <div class="section-label"><span class="material-symbols-rounded" style="font-size:18px;">bubble_chart</span> 3. Burbujas sutiles</div>
+    <div class="section-label"><span class="material-symbols-rounded" style="font-size:18px;">verified</span> 3. Marca / Logo</div>
+    <div class="field">
+      <label>Versión del Logo</label>
+      <select id="selectLogo">
+        <option value="./img/logocolor.svg">Logo Completo (Color)</option>
+        <option value="./img/logo%20completo.svg">Logo Completo (Monocromo / Sin color)</option>
+        <option value="./img/iconologo.svg">Solo Isotipo (Ícono)</option>
+        <option value="none">Sin Logo</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>
+        <span>Tamaño del Logo</span>
+        <span id="logoSizeVal" style="color:var(--primary);">210 px</span>
+      </label>
+      <input type="range" id="rangeLogoSize" min="80" max="420" step="10" value="210">
+    </div>
+
+    <div class="section-label"><span class="material-symbols-rounded" style="font-size:18px;">bubble_chart</span> 4. Burbujas sutiles</div>
     <div class="motion-controls">
       <button class="btn-secondary" id="btnToggleAnim">
         <span class="material-symbols-rounded" style="font-size:18px;">pause</span> Pausar
@@ -320,8 +345,18 @@
   const selectProd = document.getElementById("selectProducto");
   const selectCat = document.getElementById("selectCategoria");
   const inputTag = document.getElementById("inputTag");
+  const selectLogo = document.getElementById("selectLogo");
+  const rangeLogoSize = document.getElementById("rangeLogoSize");
+  const logoSizeVal = document.getElementById("logoSizeVal");
 
-  cargarImagen("./img/logo-aroma-limpio.png");
+  // Precargar los 3 logos SVG
+  cargarImagen("./img/logocolor.svg");
+  cargarImagen("./img/logo%20completo.svg");
+  cargarImagen("./img/iconologo.svg");
+
+  rangeLogoSize.addEventListener("input", () => {
+    logoSizeVal.textContent = `${rangeLogoSize.value} px`;
+  });
 
   // Burbujas sutiles predefinidas (posiciones equilibradas y movimiento suave)
   const burbujas = [
@@ -396,12 +431,13 @@
 
   function cargarImagen(src) {
     return new Promise((resolve) => {
+      if (!src || src === "none") return resolve(null);
       if (cacheImagenes[src]) return resolve(cacheImagenes[src]);
       const img = new Image();
       img.crossOrigin = "anonymous";
       img.onload = () => { cacheImagenes[src] = img; resolve(img); };
       img.onerror = () => {
-        if (src !== "./img/placeholder.png") {
+        if (src !== "./img/placeholder.png" && !src.endsWith(".svg")) {
           cargarImagen("./img/placeholder.png").then(resolve);
         } else {
           resolve(null);
@@ -425,7 +461,6 @@
   function drawFrostedBox(c, x, y, w, h, r, esOscuro) {
     c.save();
 
-    // Sombra exterior suave para despegar el vidrio del fondo
     c.shadowColor = esOscuro ? "rgba(2, 24, 68, 0.28)" : "rgba(0, 119, 182, 0.12)";
     c.shadowBlur = 32;
     c.shadowOffsetY = 14;
@@ -434,7 +469,6 @@
     c.fill();
     c.shadowColor = "transparent";
 
-    // Recorte y desenfoque real del fondo (bgCanvas)
     c.save();
     roundRect(c, x, y, w, h, r);
     c.clip();
@@ -442,7 +476,6 @@
     c.drawImage(bgCanvas, -24, -24, bgCanvas.width + 48, bgCanvas.height + 48);
     c.filter = "none";
 
-    // Velo esmerilado translúcido encima del desenfoque
     const glassGrad = c.createLinearGradient(x, y, x + w, y + h);
     if (esOscuro) {
       glassGrad.addColorStop(0, "rgba(255, 255, 255, 0.24)");
@@ -455,7 +488,6 @@
     c.fillRect(x, y, w, h);
     c.restore();
 
-    // Borde fino brillante tipo vidrio
     const borderGrad = c.createLinearGradient(x, y, x + w, y + h);
     borderGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
     borderGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.35)");
@@ -484,7 +516,21 @@
     c.restore();
   }
 
-  // Dibuja el fondo degradado sutil con burbujas de agua suaves
+  // Renderizado unificado del logo seleccionado con ancho configurable
+  function dibujarLogoSeleccionado(W, H, margenInferior) {
+    const logoSrc = selectLogo.value;
+    if (logoSrc === "none") return;
+
+    const logo = cacheImagenes[logoSrc];
+    const lw = Number(rangeLogoSize.value) || 210;
+
+    if (logo && logo.width > 0) {
+      const ratio = (logo.height || logo.naturalHeight || 1) / (logo.width || logo.naturalWidth || 1);
+      const lh = lw * ratio;
+      ctx.drawImage(logo, (W - lw) / 2, H - lh - margenInferior, lw, lh);
+    }
+  }
+
   function dibujarFondoSutil(c, W, H, t, esOscuro) {
     const grad = c.createLinearGradient(0, 0, W * 0.3, H);
     if (esOscuro) {
@@ -499,7 +545,6 @@
     c.fillStyle = grad;
     c.fillRect(0, 0, W, H);
 
-    // Burbujas de agua sutiles con leve brillo de borde
     burbujas.forEach((b, idx) => {
       const bx = b.x * W + Math.sin(t * b.vx + idx) * 28;
       const by = b.y * H + Math.cos(t * b.vy + idx * 1.3) * 28;
@@ -523,7 +568,6 @@
       c.arc(bx, by, b.r, 0, Math.PI * 2);
       c.fill();
 
-      // Destello sutil en la burbuja
       c.fillStyle = esOscuro ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.75)";
       c.beginPath();
       c.arc(bx - b.r * 0.35, by - b.r * 0.35, b.r * 0.14, 0, Math.PI * 2);
@@ -553,21 +597,18 @@
     const tagText = inputTag.value.trim().toUpperCase();
     const esOscuro = plantillaActual === "promo-badge-1x1";
 
-    const logo = cacheImagenes["./img/logo-aroma-limpio.png"];
     const imgProd = cacheImagenes[`./img/${prod.imagen}`] || cacheImagenes["./img/placeholder.png"];
     if (!cacheImagenes[`./img/${prod.imagen}`]) cargarImagen(`./img/${prod.imagen}`);
 
-    // 1. Dibujar fondo degradado + burbujas sutiles en el buffer y volcar al canvas
     dibujarFondoSutil(bgCtx, W, H, tiempo, esOscuro);
     ctx.drawImage(bgCanvas, 0, 0);
 
     if (plantillaActual === "lista-1x1") {
-      dibujarPlantillaLista(W, H, tagText, logo);
+      dibujarPlantillaLista(W, H, tagText);
       requestAnimationFrame(renderLoop);
       return;
     }
 
-    // 2. Composición original de textos y jerarquía
     if (tagText) {
       drawPill(ctx, tagText, W / 2, esVertical ? 170 : 105, esOscuro ? "#38b000" : "#023e8a", "#ffffff", 28, 34, 14);
     }
@@ -581,12 +622,10 @@
     ctx.font = `700 34px "Plus Jakarta Sans", sans-serif`;
     ctx.fillText(prod.presentacion, W / 2, esVertical ? 340 : 250);
 
-    // 3. Contenedor central esmerilado con desenfoque real
     const boxSize = esVertical ? 680 : 450;
     const boxY = esVertical ? 420 : 295;
     drawFrostedBox(ctx, (W - boxSize) / 2, boxY, boxSize, boxSize, 48, esOscuro);
 
-    // Imagen del producto centrada sobre el contenedor esmerilado
     if (imgProd) {
       const pad = 40;
       const maxDim = boxSize - pad * 2;
@@ -596,7 +635,6 @@
       ctx.drawImage(imgProd, (W - iw) / 2, boxY + (boxSize - ih) / 2, iw, ih);
     }
 
-    // 4. Bloque de precios original
     const priceY = esVertical ? 1240 : 835;
     if (plantillaActual === "combo-1x1" || prod.precioTarjeta) {
       drawPill(ctx, `EFECT / TRANSF: ${formatearPrecio(prod.precio)}`, W / 2, priceY - 25, "#38b000", "#ffffff", 42, 44, 18);
@@ -610,21 +648,13 @@
       }
     }
 
-    // 5. Logo al pie
-    if (logo) {
-      const lw = 210;
-      const lh = (logo.height / logo.width) * lw;
-      ctx.drawImage(logo, (W - lw) / 2, H - lh - (esVertical ? 90 : 32), lw, lh);
-    } else {
-      ctx.fillStyle = esOscuro ? "#ffffff" : "#023e8a";
-      ctx.font = `900 30px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillText("AROMA LIMPIO", W / 2, H - 45);
-    }
+    // Logo seleccionado con tamaño ajustable
+    dibujarLogoSeleccionado(W, H, esVertical ? 80 : 28);
 
     requestAnimationFrame(renderLoop);
   }
 
-  function dibujarPlantillaLista(W, H, tagText, logo) {
+  function dibujarPlantillaLista(W, H, tagText) {
     const cat = selectCat.value || "Químicos";
     const items = productos.filter(p => p.categoria === cat).slice(0, 12);
 
@@ -635,7 +665,6 @@
     ctx.font = `900 58px "Plus Jakarta Sans", sans-serif`;
     ctx.fillText(cat.toUpperCase(), W / 2, 165);
 
-    // Tarjeta de lista esmerilada
     drawFrostedBox(ctx, 70, 205, W - 140, 740, 36, false);
 
     let y = 265;
@@ -661,11 +690,7 @@
       y += step;
     });
 
-    if (logo) {
-      const lw = 180;
-      const lh = (logo.height / logo.width) * lw;
-      ctx.drawImage(logo, (W - lw) / 2, H - lh - 24, lw, lh);
-    }
+    dibujarLogoSeleccionado(W, H, 22);
   }
 
   // Exportar PNG limpio
