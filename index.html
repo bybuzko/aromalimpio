@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estudio de Flyers — Aroma Limpio</title>
+  <title>Estudio de Flyers Liquid Glass — Aroma Limpio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
@@ -47,16 +47,16 @@
     .btn-prices:hover { background: rgba(255,255,255,0.28); }
 
     .workspace {
-      max-width: 1120px;
+      max-width: 1140px;
       width: 100%;
       margin: 20px auto;
       padding: 0 16px;
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 370px 1fr;
       gap: 24px;
       align-items: start;
     }
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .workspace { grid-template-columns: 1fr; }
     }
 
@@ -89,7 +89,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 16px;
       border: 2px solid #e2e8f0;
       background: #f8fafc;
@@ -112,9 +112,9 @@
       flex-shrink: 0;
     }
     .tpl-title { font-weight: 800; font-size: 0.9rem; color: var(--text); }
-    .tpl-desc { font-size: 0.76rem; color: var(--muted); }
+    .tpl-desc { font-size: 0.75rem; color: var(--muted); }
 
-    .field { margin-bottom: 16px; }
+    .field { margin-bottom: 14px; }
     .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
     select, input[type="text"] {
       width: 100%;
@@ -127,6 +127,29 @@
       outline: none;
     }
     select:focus, input[type="text"]:focus { border-color: var(--primary); }
+
+    .motion-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      border: 1.5px solid #cbd5e1;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
 
     .btn-export {
       width: 100%;
@@ -153,24 +176,24 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #dbeafe;
+      background: linear-gradient(145deg, #cbd5e1, #dbeafe);
       border-radius: 24px;
       padding: 24px;
-      min-height: 520px;
+      min-height: 540px;
     }
     canvas {
       max-width: 100%;
       max-height: 68vh;
-      border-radius: 16px;
-      box-shadow: 0 16px 40px rgba(2, 62, 138, 0.22);
-      background: white;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(2, 62, 138, 0.28);
+      background: #023e8a;
     }
     .sync-pill {
       margin-top: 12px;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--primary-dark);
-      background: rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.82);
       padding: 6px 14px;
       border-radius: 999px;
       display: inline-flex;
@@ -193,39 +216,39 @@
   <div class="panel">
     <div class="section-label"><span class="material-symbols-rounded" style="font-size:18px;">dashboard</span> 1. Elegí la plantilla</div>
     <div class="templates-grid" id="listaPlantillas">
-      <button class="tpl-btn active" data-tpl="producto-1x1">
-        <div class="tpl-icon"><span class="material-symbols-rounded">crop_square</span></div>
+      <button class="tpl-btn active" data-tpl="liquid-blob-1x1">
+        <div class="tpl-icon"><span class="material-symbols-rounded">blur_on</span></div>
         <div>
-          <div class="tpl-title">Producto Individual (1:1)</div>
-          <div class="tpl-desc">Post cuadrado · Foto central + precio pill</div>
+          <div class="tpl-title">Liquid Blob 3D + Marco (1:1)</div>
+          <div class="tpl-desc">Gota líquida animada + marco fino de vidrio</div>
         </div>
       </button>
-      <button class="tpl-btn" data-tpl="combo-1x1">
+      <button class="tpl-btn" data-tpl="glass-layers-1x1">
+        <div class="tpl-icon"><span class="material-symbols-rounded">layers</span></div>
+        <div>
+          <div class="tpl-title">Tarjetas Esmeriladas (1:1)</div>
+          <div class="tpl-desc">Doble panel translúcido con ondas de agua</div>
+        </div>
+      </button>
+      <button class="tpl-btn" data-tpl="combo-glass-1x1">
         <div class="tpl-icon"><span class="material-symbols-rounded">inventory_2</span></div>
         <div>
-          <div class="tpl-title">Combo Doble Precio (1:1)</div>
-          <div class="tpl-desc">Efectivo/Transferencia vs. Tarjeta</div>
+          <div class="tpl-title">Combo Dual Efect/Tarjeta (1:1)</div>
+          <div class="tpl-desc">Doble pill de pago sobre vidrio líquido</div>
         </div>
       </button>
-      <button class="tpl-btn" data-tpl="story-9x16">
+      <button class="tpl-btn" data-tpl="story-reflection-9x16">
         <div class="tpl-icon"><span class="material-symbols-rounded">smartphone</span></div>
         <div>
-          <div class="tpl-title">Historia / Estado (9:16)</div>
-          <div class="tpl-desc">Vertical para WhatsApp e Instagram</div>
+          <div class="tpl-title">Story Asimétrico Agua (9:16)</div>
+          <div class="tpl-desc">Reflejo en agua + tarjeta glass superpuesta</div>
         </div>
       </button>
-      <button class="tpl-btn" data-tpl="lista-1x1">
+      <button class="tpl-btn" data-tpl="lista-glass-1x1">
         <div class="tpl-icon"><span class="material-symbols-rounded">format_list_bulleted</span></div>
         <div>
-          <div class="tpl-title">Lista por Categoría (1:1)</div>
-          <div class="tpl-desc">Tabla limpia con todos los precios del rubro</div>
-        </div>
-      </button>
-      <button class="tpl-btn" data-tpl="promo-badge-1x1">
-        <div class="tpl-icon"><span class="material-symbols-rounded">local_offer</span></div>
-        <div>
-          <div class="tpl-title">Destacado Oferta Agua (1:1)</div>
-          <div class="tpl-desc">Fondo azul profundo de alto contraste</div>
+          <div class="tpl-title">Lista Rubro Glass (1:1)</div>
+          <div class="tpl-desc">Tabla esmerilada con precios actualizados</div>
         </div>
       </button>
     </div>
@@ -246,8 +269,18 @@
       <input type="text" id="inputTag" value="PRECIO DE CONTADO" maxlength="28">
     </div>
 
+    <div class="section-label"><span class="material-symbols-rounded" style="font-size:18px;">animation</span> 3. Fondo líquido en vivo</div>
+    <div class="motion-controls">
+      <button class="btn-secondary" id="btnToggleAnim">
+        <span class="material-symbols-rounded" style="font-size:18px;">pause</span> Pausar onda
+      </button>
+      <button class="btn-secondary" id="btnRandomSeed">
+        <span class="material-symbols-rounded" style="font-size:18px;">shuffle</span> Cambiar forma
+      </button>
+    </div>
+
     <button class="btn-export" id="btnDescargar">
-      <span class="material-symbols-rounded">download</span> Descargar PNG Listo
+      <span class="material-symbols-rounded">download</span> Capturar y Descargar PNG
     </button>
   </div>
 
@@ -269,16 +302,26 @@
   const db = firebase.database();
 
   let productos = JSON.parse(JSON.stringify(CATALOGO_BASE));
-  let plantillaActual = "producto-1x1";
+  let plantillaActual = "liquid-blob-1x1";
   const cacheImagenes = {};
+
+  // Variables de animación líquida
+  let animando = true;
+  let tiempo = 0;
+  let semillaForma = 1.4;
+  let ultimoFrameMs = performance.now();
 
   const canvas = document.getElementById("flyerCanvas");
   const ctx = canvas.getContext("2d");
+
+  // Buffer fuera de pantalla para capturar el fondo y aplicar blur real en tarjetas glass
+  const bgCanvas = document.createElement("canvas");
+  const bgCtx = bgCanvas.getContext("2d");
+
   const selectProd = document.getElementById("selectProducto");
   const selectCat = document.getElementById("selectCategoria");
   const inputTag = document.getElementById("inputTag");
 
-  // Precargar logo
   cargarImagen("./img/logo-aroma-limpio.png");
 
   // Escuchar precios en tiempo real desde Firebase
@@ -287,13 +330,12 @@
     if (data && Array.isArray(data)) {
       productos = data;
       document.getElementById("syncStatus").innerHTML =
-        `<span class="material-symbols-rounded" style="font-size:16px;color:#16a34a;">check_circle</span> Precios sincronizados con la nube`;
+        `<span class="material-symbols-rounded" style="font-size:16px;color:#16a34a;">check_circle</span> Precios sincronizados en vivo`;
     } else {
       document.getElementById("syncStatus").innerHTML =
         `<span class="material-symbols-rounded" style="font-size:16px;">info</span> Usando precios base locales`;
     }
     poblarSelectores();
-    dibujarFlyer();
   });
 
   function poblarSelectores() {
@@ -309,33 +351,39 @@
     if (prevCat) selectCat.value = prevCat;
   }
 
-  // Cambio de plantilla
   document.querySelectorAll(".tpl-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tpl-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       plantillaActual = btn.dataset.tpl;
 
-      const esLista = plantillaActual === "lista-1x1";
+      const esLista = plantillaActual === "lista-glass-1x1";
       document.getElementById("campoProducto").style.display = esLista ? "none" : "block";
       document.getElementById("campoCategoria").style.display = esLista ? "block" : "none";
 
-      if (plantillaActual === "combo-1x1") {
+      if (plantillaActual === "combo-glass-1x1") {
         const primerCombo = productos.find(p => p.categoria === "Combos");
         if (primerCombo) selectProd.value = primerCombo.id;
         inputTag.value = "COMBO PILETA";
-      } else if (plantillaActual === "lista-1x1") {
+      } else if (plantillaActual === "lista-glass-1x1") {
         inputTag.value = "LISTA ACTUALIZADA";
       } else {
         inputTag.value = "PRECIO DE CONTADO";
       }
-      dibujarFlyer();
     });
   });
 
-  selectProd.addEventListener("change", dibujarFlyer);
-  selectCat.addEventListener("change", dibujarFlyer);
-  inputTag.addEventListener("input", dibujarFlyer);
+  document.getElementById("btnToggleAnim").addEventListener("click", (e) => {
+    animando = !animando;
+    e.currentTarget.innerHTML = animando
+      ? `<span class="material-symbols-rounded" style="font-size:18px;">pause</span> Pausar onda`
+      : `<span class="material-symbols-rounded" style="font-size:18px;">play_arrow</span> Reanudar`;
+  });
+
+  document.getElementById("btnRandomSeed").addEventListener("click", () => {
+    semillaForma += 2.35;
+    tiempo += 1.8;
+  });
 
   function cargarImagen(src) {
     return new Promise((resolve) => {
@@ -354,167 +402,540 @@
     });
   }
 
-  // Utilidad para rectángulos redondeados / pills
-  function roundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
   }
 
-  function drawPill(ctx, text, cx, cy, bgColor, textColor, fontSize = 32, padX = 36, padY = 16) {
-    ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
-    const metrics = ctx.measureText(text);
+  // Dibuja un blob líquido orgánico 3D estilo las referencias de Pinterest
+  function dibujarBlobLiquido(c, cx, cy, radioBase, t, seed, paleta) {
+    const puntos = 10;
+    const coords = [];
+    for (let i = 0; i < puntos; i++) {
+      const ang = (i / puntos) * Math.PI * 2;
+      const onda1 = Math.sin(ang * 2 + t * 1.3 + seed) * (radioBase * 0.16);
+      const onda2 = Math.cos(ang * 3 - t * 0.9 + seed * 1.7) * (radioBase * 0.11);
+      const r = radioBase + onda1 + onda2;
+      coords.push({ x: cx + Math.cos(ang) * r, y: cy + Math.sin(ang) * r });
+    }
+
+    c.save();
+    c.beginPath();
+    for (let i = 0; i < puntos; i++) {
+      const p0 = coords[i];
+      const p1 = coords[(i + 1) % puntos];
+      const mx = (p0.x + p1.x) / 2;
+      const my = (p0.y + p1.y) / 2;
+      if (i === 0) {
+        const prev = coords[puntos - 1];
+        c.moveTo((prev.x + p0.x) / 2, (prev.y + p0.y) / 2);
+      }
+      c.quadraticCurveTo(p0.x, p0.y, mx, my);
+    }
+    c.closePath();
+
+    // Sombra profunda del volumen 3D
+    c.shadowColor = "rgba(2, 24, 68, 0.38)";
+    c.shadowBlur = 55;
+    c.shadowOffsetY = 24;
+
+    // Relleno radial volumétrico
+    const grad = c.createRadialGradient(
+      cx - radioBase * 0.35, cy - radioBase * 0.35, radioBase * 0.08,
+      cx + radioBase * 0.1, cy + radioBase * 0.1, radioBase * 1.25
+    );
+    grad.addColorStop(0, paleta[0]);
+    grad.addColorStop(0.55, paleta[1]);
+    grad.addColorStop(1, paleta[2]);
+    c.fillStyle = grad;
+    c.fill();
+
+    // Brillo especular interno (borde de luz líquida)
+    c.shadowColor = "transparent";
+    c.clip();
+
+    const spec = c.createRadialGradient(
+      cx - radioBase * 0.45, cy - radioBase * 0.45, 5,
+      cx - radioBase * 0.45, cy - radioBase * 0.45, radioBase * 0.65
+    );
+    spec.addColorStop(0, "rgba(255, 255, 255, 0.85)");
+    spec.addColorStop(0.4, "rgba(255, 255, 255, 0.22)");
+    spec.addColorStop(1, "rgba(255, 255, 255, 0)");
+    c.fillStyle = spec;
+    c.fillRect(cx - radioBase * 1.5, cy - radioBase * 1.5, radioBase * 3, radioBase * 3);
+
+    // Reflejo secundario inferior derecho (efecto iridiscente)
+    const rim = c.createRadialGradient(
+      cx + radioBase * 0.55, cy + radioBase * 0.55, 5,
+      cx + radioBase * 0.55, cy + radioBase * 0.55, radioBase * 0.7
+    );
+    rim.addColorStop(0, "rgba(144, 224, 239, 0.75)");
+    rim.addColorStop(1, "rgba(144, 224, 239, 0)");
+    c.fillStyle = rim;
+    c.fillRect(cx - radioBase * 1.5, cy - radioBase * 1.5, radioBase * 3, radioBase * 3);
+
+    c.restore();
+  }
+
+  // Dibuja una tarjeta con desenfoque real del fondo + borde especular Liquid Glass
+  function dibujarTarjetaGlass(c, x, y, w, h, r, blurPx = 22, alpha = 0.22, rotacion = 0) {
+    c.save();
+    if (rotacion !== 0) {
+      c.translate(x + w / 2, y + h / 2);
+      c.rotate(rotacion);
+      c.translate(-(x + w / 2), -(y + h / 2));
+    }
+
+    // Sombra suave exterior
+    c.shadowColor = "rgba(2, 30, 75, 0.25)";
+    c.shadowBlur = 35;
+    c.shadowOffsetY = 16;
+    roundRect(c, x, y, w, h, r);
+    c.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+    c.fill();
+    c.shadowColor = "transparent";
+
+    // Recorte y desenfoque real de lo que hay detrás (bgCanvas)
+    c.save();
+    roundRect(c, x, y, w, h, r);
+    c.clip();
+    c.filter = `blur(${blurPx}px)`;
+    c.drawImage(bgCanvas, -20, -20, bgCanvas.width + 40, bgCanvas.height + 40);
+    c.filter = "none";
+
+    // Tinte de vidrio esmerilado encima del desenfoque
+    const glassGrad = c.createLinearGradient(x, y, x + w, y + h);
+    glassGrad.addColorStop(0, `rgba(255, 255, 255, ${alpha + 0.14})`);
+    glassGrad.addColorStop(0.5, `rgba(255, 255, 255, ${alpha})`);
+    glassGrad.addColorStop(1, `rgba(202, 240, 248, ${alpha + 0.08})`);
+    c.fillStyle = glassGrad;
+    c.fillRect(x, y, w, h);
+    c.restore();
+
+    // Borde especular luminoso (característico del Liquid Glass)
+    const borderGrad = c.createLinearGradient(x, y, x + w, y + h);
+    borderGrad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+    borderGrad.addColorStop(0.45, "rgba(255, 255, 255, 0.28)");
+    borderGrad.addColorStop(1, "rgba(255, 255, 255, 0.72)");
+    c.lineWidth = 2.5;
+    c.strokeStyle = borderGrad;
+    roundRect(c, x, y, w, h, r);
+    c.stroke();
+
+    c.restore();
+  }
+
+  // Líneas onduladas minimalistas dentro de tarjetas glass (referencia 1)
+  function dibujarOndasDecorativas(c, x, y, w, filas = 4, t = 0) {
+    c.save();
+    c.strokeStyle = "rgba(255, 255, 255, 0.35)";
+    c.lineWidth = 2;
+    for (let f = 0; f < filas; f++) {
+      c.beginPath();
+      const yBase = y + f * 12;
+      for (let px = 0; px <= w; px += 8) {
+        const py = yBase + Math.sin(px * 0.045 + t * 2 + f * 0.6) * 4;
+        if (px === 0) c.moveTo(x + px, py);
+        else c.lineTo(x + px, py);
+      }
+      c.stroke();
+    }
+    c.restore();
+  }
+
+  function drawGlassPill(c, text, cx, cy, bgColor, textColor, fontSize = 32, padX = 36, padY = 16, conBorde = true) {
+    c.save();
+    c.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+    const metrics = c.measureText(text);
     const w = metrics.width + padX * 2;
     const h = fontSize + padY * 2;
-    ctx.fillStyle = bgColor;
-    roundRect(ctx, cx - w / 2, cy - h / 2, w, h, h / 2);
-    ctx.fill();
-    ctx.fillStyle = textColor;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(text, cx, cy + 2);
+
+    c.shadowColor = "rgba(2, 30, 75, 0.22)";
+    c.shadowBlur = 18;
+    c.shadowOffsetY = 8;
+    c.fillStyle = bgColor;
+    roundRect(c, cx - w / 2, cy - h / 2, w, h, h / 2);
+    c.fill();
+    c.shadowColor = "transparent";
+
+    if (conBorde) {
+      c.lineWidth = 2;
+      c.strokeStyle = "rgba(255, 255, 255, 0.65)";
+      c.stroke();
+    }
+
+    c.fillStyle = textColor;
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillText(text, cx, cy + 2);
+    c.restore();
   }
 
-  async function dibujarFlyer() {
-    const esVertical = plantillaActual === "story-9x16";
-    canvas.width = 1080;
-    canvas.height = esVertical ? 1920 : 1080;
+  // Render principal por frame
+  function renderFrame(now) {
+    const dt = (now - ultimoFrameMs) * 0.001;
+    ultimoFrameMs = now;
+    if (animando) tiempo += dt;
 
-    const W = canvas.width;
-    const H = canvas.height;
+    const esVertical = plantillaActual === "story-reflection-9x16";
+    const W = 1080;
+    const H = esVertical ? 1920 : 1080;
+
+    if (canvas.width !== W || canvas.height !== H) {
+      canvas.width = W;
+      canvas.height = H;
+    }
+    if (bgCanvas.width !== W || bgCanvas.height !== H) {
+      bgCanvas.width = W;
+      bgCanvas.height = H;
+    }
+
     const prod = productos.find(p => p.id === selectProd.value) || productos[0];
     const tagText = inputTag.value.trim().toUpperCase();
+    const logo = cacheImagenes["./img/logo-aroma-limpio.png"];
+    const imgProd = cacheImagenes[`./img/${prod.imagen}`] || cacheImagenes["./img/placeholder.png"];
+    if (!cacheImagenes[`./img/${prod.imagen}`]) cargarImagen(`./img/${prod.imagen}`);
 
-    // Fondo base según plantilla
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    if (plantillaActual === "promo-badge-1x1") {
-      grad.addColorStop(0, "#023e8a");
-      grad.addColorStop(1, "#0096c7");
+    // 1. Dibujar el escenario líquido animado en bgCanvas (sirve para el blur real)
+    dibujarEscenarioLiquido(bgCtx, W, H, tiempo, semillaForma);
+    ctx.drawImage(bgCanvas, 0, 0);
+
+    // 2. Componer cada plantilla
+    if (plantillaActual === "liquid-blob-1x1") {
+      renderLiquidBlob1x1(W, H, prod, tagText, imgProd, logo);
+    } else if (plantillaActual === "glass-layers-1x1") {
+      renderGlassLayers1x1(W, H, prod, tagText, imgProd, logo);
+    } else if (plantillaActual === "combo-glass-1x1") {
+      renderComboGlass1x1(W, H, prod, tagText, imgProd, logo);
+    } else if (plantillaActual === "story-reflection-9x16") {
+      renderStoryReflection9x16(W, H, prod, tagText, imgProd, logo);
+    } else if (plantillaActual === "lista-glass-1x1") {
+      renderListaGlass1x1(W, H, tagText, logo);
+    }
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  function dibujarEscenarioLiquido(c, W, H, t, seed) {
+    // Degradado base atmosférico profundo azul/cobalto/agua
+    const bgGrad = c.createLinearGradient(0, 0, W, H);
+    if (plantillaActual === "glass-layers-1x1") {
+      bgGrad.addColorStop(0, "#1d3557");
+      bgGrad.addColorStop(0.5, "#0077b6");
+      bgGrad.addColorStop(1, "#023e8a");
+    } else if (plantillaActual === "story-reflection-9x16") {
+      bgGrad.addColorStop(0, "#0096c7");
+      bgGrad.addColorStop(0.58, "#48cae4");
+      bgGrad.addColorStop(0.62, "#023e8a");
+      bgGrad.addColorStop(1, "#03045e");
     } else {
-      grad.addColorStop(0, "#e0f7fa");
-      grad.addColorStop(0.5, "#f8fdff");
-      grad.addColorStop(1, "#caf0f8");
+      bgGrad.addColorStop(0, "#7b8cde");
+      bgGrad.addColorStop(0.45, "#0096c7");
+      bgGrad.addColorStop(1, "#023e8a");
     }
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
+    c.fillStyle = bgGrad;
+    c.fillRect(0, 0, W, H);
 
-    // Burbujas decorativas suaves
-    ctx.fillStyle = plantillaActual === "promo-badge-1x1" ? "rgba(255,255,255,0.06)" : "rgba(0, 150, 199, 0.08)";
-    [[140, 180, 110], [940, 240, 150], [180, H - 200, 130], [920, H - 180, 95]].forEach(([bx, by, br]) => {
+    // Blobs 3D orgánicos animados
+    dibujarBlobLiquido(
+      c,
+      W * 0.22 + Math.sin(t * 0.7) * 35,
+      H * 0.22 + Math.cos(t * 0.6) * 25,
+      195,
+      t,
+      seed,
+      ["#caf0f8", "#00b4d8", "#03045e"]
+    );
+
+    dibujarBlobLiquido(
+      c,
+      W * 0.62 + Math.cos(t * 0.5) * 40,
+      H * 0.62 + Math.sin(t * 0.65) * 35,
+      360,
+      t * 0.85,
+      seed + 3.1,
+      ["#90e0ef", "#0077b6", "#1d1e6b"]
+    );
+
+    // Partículas / gotas flotantes luminosas
+    for (let i = 0; i < 6; i++) {
+      const gx = ((i * 210 + t * 28) % (W + 120)) - 60;
+      const gy = (H * 0.15 * (i + 1) + Math.sin(t * 1.4 + i) * 45) % H;
+      const gr = 14 + (i % 3) * 10;
+      const gGrad = c.createRadialGradient(gx - gr * 0.3, gy - gr * 0.3, 2, gx, gy, gr);
+      gGrad.addColorStop(0, "rgba(255,255,255,0.9)");
+      gGrad.addColorStop(0.5, "rgba(144,224,239,0.45)");
+      gGrad.addColorStop(1, "rgba(0,119,182,0)");
+      c.fillStyle = gGrad;
+      c.beginPath();
+      c.arc(gx, gy, gr, 0, Math.PI * 2);
+      c.fill();
+    }
+  }
+
+  // PLANTILLA 1: Estilo referencias 2 y 3 (Blob 3D + Marco fino redondeado de vidrio)
+  function renderLiquidBlob1x1(W, H, prod, tagText, imgProd, logo) {
+    // Marco fino exterior con esquinas redondeadas (estilo referencia 2 y 3)
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.78)";
+    ctx.lineWidth = 3;
+    roundRect(ctx, 90, 90, W - 180, H - 180, 64);
+    ctx.stroke();
+    ctx.restore();
+
+    // Estrellado geométrico sutil en la esquina superior derecha
+    ctx.save();
+    ctx.translate(W - 230, 240);
+    ctx.rotate(tiempo * 0.12);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
       ctx.beginPath();
-      ctx.arc(bx, by, br, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    // Logo superior o inferior
-    const logo = await cargarImagen("./img/logo-aroma-limpio.png");
-
-    if (plantillaActual === "lista-1x1") {
-      await dibujarPlantillaLista(W, H, tagText, logo);
-      return;
+      ctx.moveTo(Math.cos(a) * 18, Math.sin(a) * 18);
+      ctx.lineTo(Math.cos(a) * 95, Math.sin(a) * 95);
+      ctx.stroke();
     }
+    ctx.restore();
 
-    const imgProd = await cargarImagen(`./img/${prod.imagen}`);
-    const esOscuro = plantillaActual === "promo-badge-1x1";
+    // Título y presentación arriba a la izquierda
+    ctx.save();
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "rgba(2, 24, 68, 0.35)";
+    ctx.shadowBlur = 16;
+    ctx.font = `900 ${prod.nombre.length > 18 ? 48 : 58}px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText(prod.nombre, 145, 200);
 
-    // Tag superior
-    if (tagText) {
-      drawPill(ctx, tagText, W / 2, esVertical ? 170 : 105, esOscuro ? "#38b000" : "#023e8a", "#ffffff", 28, 34, 14);
-    }
+    ctx.fillStyle = "#caf0f8";
+    ctx.font = `700 32px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText(prod.presentacion, 145, 250);
+    ctx.restore();
 
-    // Título del producto
-    ctx.fillStyle = esOscuro ? "#ffffff" : "#023e8a";
-    ctx.textAlign = "center";
-    ctx.font = `900 ${prod.nombre.length > 20 ? 54 : 66}px "Plus Jakarta Sans", sans-serif`;
-    ctx.fillText(prod.nombre.toUpperCase(), W / 2, esVertical ? 280 : 195);
-
-    // Subtítulo / presentación
-    ctx.fillStyle = esOscuro ? "#caf0f8" : "#0077b6";
-    ctx.font = `700 34px "Plus Jakarta Sans", sans-serif`;
-    ctx.fillText(prod.presentacion, W / 2, esVertical ? 340 : 250);
-
-    // Contenedor central blanco suave para el producto
-    const boxSize = esVertical ? 680 : 450;
-    const boxY = esVertical ? 420 : 295;
-    ctx.fillStyle = esOscuro ? "rgba(255,255,255,0.96)" : "rgba(255,255,255,0.85)";
-    roundRect(ctx, (W - boxSize) / 2, boxY, boxSize, boxSize, 48);
-    ctx.fill();
-
-    // Imagen del producto centrada
+    // Producto recortado flotando en el centro
     if (imgProd) {
-      const pad = 40;
-      const maxDim = boxSize - pad * 2;
+      const maxDim = 460;
       const scale = Math.min(maxDim / imgProd.width, maxDim / imgProd.height);
       const iw = imgProd.width * scale;
       const ih = imgProd.height * scale;
-      ctx.drawImage(imgProd, (W - iw) / 2, boxY + (boxSize - ih) / 2, iw, ih);
+      ctx.save();
+      ctx.shadowColor = "rgba(2, 24, 68, 0.42)";
+      ctx.shadowBlur = 35;
+      ctx.shadowOffsetY = 20;
+      ctx.drawImage(imgProd, (W - iw) / 2, 290 + (440 - ih) / 2, iw, ih);
+      ctx.restore();
     }
 
-    // Bloque de precios
-    const priceY = esVertical ? 1240 : 835;
-    if (plantillaActual === "combo-1x1" || prod.precioTarjeta) {
-      // Doble pill: Efectivo vs Tarjeta
-      drawPill(ctx, `EFECT / TRANSF: ${formatearPrecio(prod.precio)}`, W / 2, priceY - 25, "#38b000", "#ffffff", 42, 44, 18);
-      drawPill(ctx, `TARJETA CRÉD / DÉB: ${formatearPrecio(prod.precioTarjeta || prod.precio)}`, W / 2, priceY + 65, "#023e8a", "#ffffff", 32, 38, 14);
-    } else {
-      // Pill principal de precio único
-      drawPill(ctx, formatearPrecio(prod.precio), W / 2, priceY + 10, esOscuro ? "#ffbe0b" : "#023e8a", esOscuro ? "#023e8a" : "#ffffff", 74, 64, 22);
-      if (prod.codigo) {
-        ctx.fillStyle = esOscuro ? "#ffffff" : "#64748b";
-        ctx.font = `700 24px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillText(`CÓD. ${prod.codigo}`, W / 2, priceY + 95);
-      }
+    // Pill de precio abajo a la izquierda + tag
+    if (tagText) {
+      drawGlassPill(ctx, tagText, 285, 765, "rgba(255,255,255,0.22)", "#ffffff", 22, 24, 10);
     }
+    drawGlassPill(ctx, formatearPrecio(prod.precio), 320, 845, "#38b000", "#ffffff", 64, 48, 18);
 
-    // Marca / Logo al pie
+    // Logo abajo a la derecha dentro del marco
     if (logo) {
-      const lw = 210;
+      const lw = 185;
       const lh = (logo.height / logo.width) * lw;
-      ctx.drawImage(logo, (W - lw) / 2, H - lh - (esVertical ? 90 : 32), lw, lh);
-    } else {
-      ctx.fillStyle = esOscuro ? "#ffffff" : "#023e8a";
-      ctx.font = `900 30px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillText("AROMA LIMPIO", W / 2, H - 45);
+      ctx.drawImage(logo, W - 140 - lw, H - 135 - lh, lw, lh);
     }
   }
 
-  async function dibujarPlantillaLista(W, H, tagText, logo) {
+  // PLANTILLA 2: Estilo referencia 1 (Doble tarjeta glass superpuesta + ondas)
+  function renderGlassLayers1x1(W, H, prod, tagText, imgProd, logo) {
+    // Tarjeta trasera inclinada levemente
+    dibujarTarjetaGlass(ctx, 210, 145, 690, 770, 44, 16, 0.14, 0.045);
+    // Tarjeta principal frontal con blur fuerte
+    dibujarTarjetaGlass(ctx, 175, 165, 710, 770, 44, 28, 0.24, 0);
+
+    // Pill superior izquierdo dentro de la tarjeta
+    if (tagText) {
+      drawGlassPill(ctx, tagText, 355, 235, "rgba(255,255,255,0.24)", "#ffffff", 22, 26, 10);
+    }
+
+    // Título blanco limpio
+    ctx.save();
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 ${prod.nombre.length > 18 ? 46 : 54}px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText(prod.nombre, 230, 325);
+
+    ctx.fillStyle = "#e0f2fe";
+    ctx.font = `700 30px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText(prod.presentacion, 230, 372);
+    ctx.restore();
+
+    // Ondas de agua decorativas
+    dibujarOndasDecorativas(ctx, 230, 405, 310, 4, tiempo);
+
+    // Producto a la derecha superpuesto
+    if (imgProd) {
+      const maxDim = 370;
+      const scale = Math.min(maxDim / imgProd.width, maxDim / imgProd.height);
+      const iw = imgProd.width * scale;
+      const ih = imgProd.height * scale;
+      ctx.save();
+      ctx.shadowColor = "rgba(2, 24, 68, 0.35)";
+      ctx.shadowBlur = 28;
+      ctx.shadowOffsetY = 16;
+      ctx.drawImage(imgProd, 500 + (340 - iw) / 2, 340 + (360 - ih) / 2, iw, ih);
+      ctx.restore();
+    }
+
+    // Precio gigante pill abajo izquierda
+    drawGlassPill(ctx, formatearPrecio(prod.precio), 385, 790, "#ffffff", "#023e8a", 62, 44, 18);
+
+    // Logo abajo derecha
+    if (logo) {
+      const lw = 175;
+      const lh = (logo.height / logo.width) * lw;
+      ctx.drawImage(logo, 660, 790 - lh / 2, lw, lh);
+    }
+  }
+
+  // PLANTILLA 3: Combo Dual Efectivo vs Tarjeta sobre Glass
+  function renderComboGlass1x1(W, H, prod, tagText, imgProd, logo) {
+    dibujarTarjetaGlass(ctx, 90, 80, W - 180, H - 160, 48, 26, 0.22, 0);
+
+    if (tagText) {
+      drawGlassPill(ctx, tagText, W / 2, 145, "#38b000", "#ffffff", 26, 32, 12);
+    }
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 56px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText(prod.nombre.toUpperCase(), W / 2, 225);
+
+    ctx.fillStyle = "#caf0f8";
+    ctx.font = `700 26px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText(prod.presentacion, W / 2, 270);
+
+    if (imgProd) {
+      const maxDim = 380;
+      const scale = Math.min(maxDim / imgProd.width, maxDim / imgProd.height);
+      const iw = imgProd.width * scale;
+      const ih = imgProd.height * scale;
+      ctx.drawImage(imgProd, (W - iw) / 2, 295 + (370 - ih) / 2, iw, ih);
+    }
+
+    // Doble pill de precios
+    drawGlassPill(ctx, `EFECT / TRANSF: ${formatearPrecio(prod.precio)}`, W / 2, 725, "#38b000", "#ffffff", 40, 42, 16);
+    drawGlassPill(ctx, `TARJETA CRÉD / DÉB: ${formatearPrecio(prod.precioTarjeta || prod.precio)}`, W / 2, 815, "rgba(255,255,255,0.28)", "#ffffff", 30, 36, 14);
+
+    if (logo) {
+      const lw = 175;
+      const lh = (logo.height / logo.width) * lw;
+      ctx.drawImage(logo, (W - lw) / 2, H - lh - 105, lw, lh);
+    }
+  }
+
+  // PLANTILLA 4: Story 9:16 Asimétrico con reflejo en agua (estilo referencia 4)
+  function renderStoryReflection9x16(W, H, prod, tagText, imgProd, logo) {
+    // Línea de horizonte de agua con brillo
+    ctx.save();
+    const horizonGrad = ctx.createLinearGradient(0, 1140, W, 1140);
+    horizonGrad.addColorStop(0, "rgba(255,255,255,0)");
+    horizonGrad.addColorStop(0.5, "rgba(255,255,255,0.65)");
+    horizonGrad.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = horizonGrad;
+    ctx.fillRect(0, 1145, W, 4);
+    ctx.restore();
+
+    // Producto a la izquierda apoyado en el agua + reflejo invertido difuminado
+    if (imgProd) {
+      const maxDim = 540;
+      const scale = Math.min(maxDim / imgProd.width, maxDim / imgProd.height);
+      const iw = imgProd.width * scale;
+      const ih = imgProd.height * scale;
+      const px = 60;
+      const py = 1150 - ih;
+
+      // Reflejo invertido debajo del horizonte
+      ctx.save();
+      ctx.translate(px + iw / 2, 1155 + ih / 2);
+      ctx.scale(1, -0.55);
+      ctx.globalAlpha = 0.28;
+      ctx.filter = "blur(8px)";
+      ctx.drawImage(imgProd, -iw / 2, -ih / 2, iw, ih);
+      ctx.restore();
+
+      // Producto real
+      ctx.drawImage(imgProd, px, py, iw, ih);
+    }
+
+    // Tarjeta vertical Liquid Glass superpuesta a la derecha (estilo referencia 4)
+    dibujarTarjetaGlass(ctx, 370, 320, 620, 1280, 48, 26, 0.24, 0);
+
+    dibujarOndasDecorativas(ctx, 425, 380, 510, 4, tiempo);
+
+    if (tagText) {
+      drawGlassPill(ctx, tagText, 760, 495, "rgba(255,255,255,0.22)", "#ffffff", 24, 28, 12);
+    }
+
+    ctx.save();
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 58px "Plus Jakarta Sans", sans-serif`;
+    // Partir título en 2 líneas si es largo
+    const palabras = prod.nombre.split(" ");
+    if (palabras.length > 1) {
+      const mitad = Math.ceil(palabras.length / 2);
+      ctx.fillText(palabras.slice(0, mitad).join(" "), 930, 610);
+      ctx.fillText(palabras.slice(mitad).join(" "), 930, 680);
+    } else {
+      ctx.fillText(prod.nombre, 930, 640);
+    }
+
+    ctx.fillStyle = "#caf0f8";
+    ctx.font = `700 32px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText(prod.presentacion, 930, 745);
+    ctx.restore();
+
+    // Pill precio grande dentro de la tarjeta
+    drawGlassPill(ctx, formatearPrecio(prod.precio), 680, 1340, "#38b000", "#ffffff", 68, 52, 22);
+
+    if (logo) {
+      const lw = 210;
+      const lh = (logo.height / logo.width) * lw;
+      ctx.drawImage(logo, 680 - lw / 2, 1465, lw, lh);
+    }
+  }
+
+  // PLANTILLA 5: Lista por categoría sobre vidrio esmerilado
+  function renderListaGlass1x1(W, H, tagText, logo) {
     const cat = selectCat.value || "Químicos";
     const items = productos.filter(p => p.categoria === cat).slice(0, 12);
 
-    drawPill(ctx, tagText || "LISTA DE PRECIOS", W / 2, 85, "#38b000", "#ffffff", 24, 30, 12);
+    drawGlassPill(ctx, tagText || "LISTA ACTUALIZADA", W / 2, 85, "#38b000", "#ffffff", 24, 30, 12);
 
-    ctx.fillStyle = "#023e8a";
+    ctx.fillStyle = "#ffffff";
     ctx.textAlign = "center";
     ctx.font = `900 58px "Plus Jakarta Sans", sans-serif`;
     ctx.fillText(cat.toUpperCase(), W / 2, 165);
 
-    // Tarjeta blanca de lista
-    ctx.fillStyle = "#ffffff";
-    roundRect(ctx, 70, 205, W - 140, 740, 36);
-    ctx.fill();
+    dibujarTarjetaGlass(ctx, 70, 205, W - 140, 740, 40, 26, 0.25, 0);
 
     let y = 265;
     const step = Math.min(58, Math.floor(660 / Math.max(items.length, 1)));
 
     items.forEach((item, idx) => {
       if (idx % 2 === 0) {
-        ctx.fillStyle = "#f1f8fe";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
         roundRect(ctx, 95, y - 34, W - 190, step - 6, 14);
         ctx.fill();
       }
       ctx.textAlign = "left";
-      ctx.fillStyle = "#0f172a";
+      ctx.fillStyle = "#ffffff";
       ctx.font = `800 26px "Plus Jakarta Sans", sans-serif`;
       const titulo = `${item.nombre} (${item.presentacion})`;
       ctx.fillText(titulo.length > 36 ? titulo.slice(0, 35) + "…" : titulo, 120, y);
 
       ctx.textAlign = "right";
-      ctx.fillStyle = "#0077b6";
+      ctx.fillStyle = "#90e0ef";
       ctx.font = `900 28px "Plus Jakarta Sans", sans-serif`;
       ctx.fillText(formatearPrecio(item.precio), W - 120, y);
 
@@ -524,14 +945,14 @@
     if (logo) {
       const lw = 180;
       const lh = (logo.height / logo.width) * lw;
-      ctx.drawImage(logo, (W - lw) / 2, H - lh - 24, lw, lh);
+      ctx.drawImage(logo, (W - lw) / 2, H - lh - 22, lw, lh);
     }
   }
 
-  // Exportar PNG limpio
+  // Exportar frame actual en PNG de alta resolución
   document.getElementById("btnDescargar").addEventListener("click", () => {
     const prod = productos.find(p => p.id === selectProd.value) || productos[0];
-    const nombreArchivo = plantillaActual === "lista-1x1"
+    const nombreArchivo = plantillaActual === "lista-glass-1x1"
       ? `aroma-limpio-lista-${selectCat.value.toLowerCase()}.png`
       : `aroma-limpio-${prod.id}-${plantillaActual}.png`;
 
@@ -541,9 +962,9 @@
     link.click();
   });
 
-  // Render inicial inmediato mientras conecta Firebase
+  // Arranque
   poblarSelectores();
-  dibujarFlyer();
+  requestAnimationFrame(renderFrame);
 </script>
 </body>
 </html>
