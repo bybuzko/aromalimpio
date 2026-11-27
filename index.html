@@ -22,7 +22,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
 
-    /* Barra superior */
     header {
       background: #0f172a;
       color: white;
@@ -73,14 +72,13 @@
     }
     .btn-export-top:hover { transform: translateY(-1px); }
 
-    /* Layout principal */
     .workspace {
-      max-width: 1320px;
+      max-width: 1340px;
       width: 100%;
       margin: 18px auto;
       padding: 0 18px;
       display: grid;
-      grid-template-columns: 410px 1fr;
+      grid-template-columns: 420px 1fr;
       gap: 22px;
       align-items: start;
     }
@@ -88,7 +86,6 @@
       .workspace { grid-template-columns: 1fr; }
     }
 
-    /* Panel izquierdo con pestañas tipo Google Sites / Adobe Express */
     .sidebar {
       background: var(--surface);
       border-radius: 24px;
@@ -124,27 +121,29 @@
       color: var(--primary-dark);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
-    .tab-pane { display: none; padding: 20px; max-height: calc(100vh - 140px); overflow-y: auto; }
+    .tab-pane { display: none; padding: 18px 20px 24px; max-height: calc(100vh - 135px); overflow-y: auto; }
     .tab-pane.active { display: block; }
 
     .sec-title {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--primary);
-      margin-bottom: 10px;
+      margin: 16px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       gap: 6px;
     }
+    .sec-title:first-child { margin-top: 0; padding-top: 0; border-top: none; }
 
-    /* Tarjetas de formato estilo Adobe Express */
     .format-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
     .fmt-card {
       background: var(--surface-alt);
@@ -170,7 +169,6 @@
       background: #0f172a;
       display: grid;
       place-items: center;
-      position: relative;
     }
     .fmt-shape {
       border: 2px solid #38bdf8;
@@ -180,8 +178,7 @@
     .fmt-name { font-size: 0.82rem; font-weight: 800; color: var(--text); }
     .fmt-dim { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
 
-    /* Modos de diseño */
-    .mode-list { display: grid; gap: 8px; margin-bottom: 20px; }
+    .mode-list { display: grid; gap: 8px; }
     .mode-btn {
       display: flex;
       align-items: center;
@@ -203,23 +200,23 @@
     .mode-title { font-weight: 800; font-size: 0.88rem; }
     .mode-sub { font-size: 0.74rem; color: var(--muted); }
 
-    /* Formularios */
-    .field { margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
     .field label {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       color: var(--text);
     }
+    .field label span:last-child { color: var(--primary); font-weight: 800; }
     select, input[type="text"] {
       width: 100%;
       padding: 10px 13px;
       border-radius: 12px;
       border: 1.5px solid #cbd5e1;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       background: white;
       outline: none;
@@ -227,12 +224,13 @@
     select:focus, input[type="text"]:focus { border-color: var(--primary); }
     input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
 
-    /* Temas corporativos estilo Google Sites */
-    .themes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .themes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
     .theme-card {
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 10px 8px;
+      padding: 10px 6px;
       background: var(--surface-alt);
       cursor: pointer;
       text-align: center;
@@ -240,27 +238,51 @@
     }
     .theme-card.active { border-color: var(--primary); background: #e0f2fe; }
     .theme-dots { display: flex; justify-content: center; gap: 4px; margin-bottom: 6px; }
-    .theme-dots span { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); }
-    .theme-label { font-size: 0.74rem; font-weight: 800; }
+    .theme-dots span { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); }
+    .theme-label { font-size: 0.73rem; font-weight: 800; }
 
-    /* Catálogo de 5 fondos */
-    .bg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 6px;
+      border-radius: 9px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .seg-btn.active {
+      background: white;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .bg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .bg-card {
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       background: var(--surface-alt);
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
+      gap: 7px;
+      font-size: 0.78rem;
       font-weight: 800;
       text-align: left;
     }
     .bg-card.active { border-color: var(--primary); background: #e0f2fe; color: var(--primary-dark); }
 
-    /* Swatches de color para el logo SVG */
     .color-swatches { display: flex; gap: 8px; flex-wrap: wrap; }
     .swatch {
       width: 32px; height: 32px; border-radius: 50%;
@@ -269,16 +291,15 @@
     }
     .swatch.active { outline: 3px solid var(--primary); outline-offset: 2px; }
 
-    .motion-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .motion-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
     .btn-sec {
       background: #f1f5f9; color: var(--primary-dark);
       border: 1.5px solid #cbd5e1; padding: 9px 10px;
-      border-radius: 12px; font-size: 0.8rem; font-weight: 800;
+      border-radius: 12px; font-size: 0.79rem; font-weight: 800;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn-sec:hover { background: #e2e8f0; }
 
-    /* Área de previsualización */
     .preview-stage {
       background: #dbeafe;
       border-radius: 24px;
@@ -337,7 +358,6 @@
 </header>
 
 <div class="workspace">
-  <!-- PANEL DE CONTROL MODULAR -->
   <aside class="sidebar">
     <div class="nav-tabs">
       <button class="nav-tab active" data-tab="tab-formato">
@@ -349,12 +369,12 @@
         <span>2. Contenido</span>
       </button>
       <button class="nav-tab" data-tab="tab-estilos">
-        <span class="material-symbols-rounded">palette</span>
+        <span class="material-symbols-rounded">tune</span>
         <span>3. Estilos</span>
       </button>
     </div>
 
-    <!-- PESTAÑA 1: FORMATO Y PLANTILLA (Estilo Adobe Express) -->
+    <!-- PESTAÑA 1: FORMATO Y PLANTILLA -->
     <div class="tab-pane active" id="tab-formato">
       <div class="sec-title"><span class="material-symbols-rounded" style="font-size:17px;">crop</span> Tamaño del lienzo</div>
       <div class="format-cards" id="selectorFormato">
@@ -394,14 +414,14 @@
           <div class="mode-icon"><span class="material-symbols-rounded">format_list_bulleted</span></div>
           <div>
             <div class="mode-title">Lista por Categoría</div>
-            <div class="mode-sub">Tabla glass adaptable a los 3 formatos</div>
+            <div class="mode-sub">Tabla glass autoajustable sin recortes</div>
           </div>
         </button>
         <button class="mode-btn" data-mode="oferta">
           <div class="mode-icon" style="background:#38b000;"><span class="material-symbols-rounded">local_offer</span></div>
           <div>
             <div class="mode-title">Oferta Destacada</div>
-            <div class="mode-sub">Diseño de alto impacto con banda diagonal e insignia</div>
+            <div class="mode-sub">Diseño de alto impacto con banda superior e insignia</div>
           </div>
         </button>
       </div>
@@ -421,31 +441,32 @@
         <select id="selectProducto"></select>
       </div>
 
-      <div class="sec-title" style="margin-top:18px;"><span class="material-symbols-rounded" style="font-size:17px;">title</span> Textos editables del flyer</div>
+      <div class="sec-title"><span class="material-symbols-rounded" style="font-size:17px;">title</span> Textos editables del flyer</div>
 
       <div class="field">
         <label>Etiqueta superior / Cinta</label>
         <input type="text" id="editTag" maxlength="32">
       </div>
 
-      <div class="field" id="grupoTextoProducto">
+      <div id="grupoTextoProducto">
         <div class="field">
           <label>Título principal</label>
-          <input type="text" id="editTitulo" maxlength="38">
+          <input type="text" id="editTitulo" maxlength="42">
         </div>
         <div class="field">
           <label>Subtítulo / Presentación</label>
-          <input type="text" id="editSubtitulo" maxlength="55">
+          <input type="text" id="editSubtitulo" maxlength="60">
         </div>
         <div class="field" id="grupoBadgeOferta" style="display:none;">
-          <label>Insignia de Oferta (Ej: ¡OFERTA!, -15%, IMPERDIBLE)</label>
+          <label>Insignia de Oferta</label>
           <input type="text" id="editBadgeOferta" value="¡OFERTA!" maxlength="16">
         </div>
       </div>
     </div>
 
-    <!-- PESTAÑA 3: ESTILOS CORPORATIVOS, FONDOS Y LOGO (Estilo Google Sites) -->
+    <!-- PESTAÑA 3: ESTILOS, CONTENEDORES GLASS, PILLS, FONDOS Y LOGO -->
     <div class="tab-pane" id="tab-estilos">
+      <!-- Tema Corporativo -->
       <div class="sec-title"><span class="material-symbols-rounded" style="font-size:17px;">contrast</span> Tema de Marca Corporativa</div>
       <div class="themes-grid" id="selectorTema">
         <button class="theme-card active" data-theme="azul-agua">
@@ -474,42 +495,106 @@
         </button>
       </div>
 
-      <div class="sec-title"><span class="material-symbols-rounded" style="font-size:17px;">wallpaper</span> Catálogo de Fondos (5 estilos)</div>
+      <!-- Contenedores Glass -->
+      <div class="sec-title"><span class="material-symbols-rounded" style="font-size:17px;">blur_on</span> Contenedores y Vidrio (Glass)</div>
+      <div class="grid-2">
+        <div class="field">
+          <label><span>Gaussiano (Blur)</span><span id="valGlassBlur">42 px</span></label>
+          <input type="range" id="rangeGlassBlur" min="0" max="90" value="42">
+        </div>
+        <div class="field">
+          <label><span>Opacidad Vidrio</span><span id="valGlassAlpha">22%</span></label>
+          <input type="range" id="rangeGlassAlpha" min="5" max="90" value="22">
+        </div>
+        <div class="field">
+          <label><span>Borde Brillante</span><span id="valGlassBorder">4 px</span></label>
+          <input type="range" id="rangeGlassBorder" min="0" max="14" value="4">
+        </div>
+        <div class="field">
+          <label><span>Brillo Borde</span><span id="valGlassGlow">85%</span></label>
+          <input type="range" id="rangeGlassGlow" min="0" max="100" value="85">
+        </div>
+        <div class="field">
+          <label><span>Redondez (Radius)</span><span id="valGlassRadius">96 px</span></label>
+          <input type="range" id="rangeGlassRadius" min="0" max="180" value="96">
+        </div>
+        <div class="field">
+          <label><span>Sombra Caja</span><span id="valGlassShadow">55%</span></label>
+          <input type="range" id="rangeGlassShadow" min="0" max="100" value="55">
+        </div>
+      </div>
+
+      <!-- Pills y Precios -->
+      <div class="sec-title"><span class="material-symbols-rounded" style="font-size:17px;">sell</span> Pills y Contenedores de Precio</div>
+      <div class="seg-control" id="selectorPillStyle">
+        <button class="seg-btn active" data-pillstyle="solido">Sólido</button>
+        <button class="seg-btn" data-pillstyle="degradado">Degradado</button>
+        <button class="seg-btn" data-pillstyle="glow">Brillo / Glow</button>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label><span>Redondez Pills</span><span id="valPillRadius">100%</span></label>
+          <input type="range" id="rangePillRadius" min="0" max="100" value="100">
+        </div>
+        <div class="field">
+          <label><span>Sombra / Halo</span><span id="valPillShadow">45%</span></label>
+          <input type="range" id="rangePillShadow" min="0" max="100" value="45">
+        </div>
+      </div>
+
+      <!-- Tipografía -->
+      <div class="sec-title"><span class="material-symbols-rounded" style="font-size:17px;">format_size</span> Tamaños de Texto</div>
+      <div class="grid-2">
+        <div class="field">
+          <label><span>Escala Títulos</span><span id="valTitleScale">100%</span></label>
+          <input type="range" id="rangeTitleScale" min="70" max="135" value="100">
+        </div>
+        <div class="field">
+          <label><span>Escala Precios</span><span id="valPriceScale">100%</span></label>
+          <input type="range" id="rangePriceScale" min="70" max="135" value="100">
+        </div>
+      </div>
+
+      <!-- Catálogo de Fondos -->
+      <div class="sec-title"><span class="material-symbols-rounded" style="font-size:17px;">wallpaper</span> Catálogo de Fondos (5 animados)</div>
       <div class="bg-grid" id="selectorFondo">
-        <button class="bg-card active" data-bg="burbujas">
-          <span class="material-symbols-rounded">bubble_chart</span> Burbujas
+        <button class="bg-card active" data-bg="ondas-agua">
+          <span class="material-symbols-rounded">water</span> A · Ondas Agua
         </button>
-        <button class="bg-card" data-bg="ondas">
-          <span class="material-symbols-rounded">waves</span> Ondas Pileta
+        <button class="bg-card" data-bg="goo">
+          <span class="material-symbols-rounded">blur_circular</span> B · Burbujas Goo
         </button>
-        <button class="bg-card" data-bg="malla">
-          <span class="material-symbols-rounded">blur_on</span> Malla Suave
+        <button class="bg-card" data-bg="burbujas-pop">
+          <span class="material-symbols-rounded">bubble_chart</span> C · Esferas Agua
         </button>
-        <button class="bg-card" data-bg="destellos">
-          <span class="material-symbols-rounded">auto_awesome</span> Destellos
+        <button class="bg-card" data-bg="efervescentes">
+          <span class="material-symbols-rounded">grain</span> D · Efervescente
         </button>
-        <button class="bg-card" data-bg="geometrico" style="grid-column: span 2;">
-          <span class="material-symbols-rounded">hexagon</span> Geometría Minimal
+        <button class="bg-card" data-bg="malla" style="grid-column: span 2;">
+          <span class="material-symbols-rounded">blur_on</span> E · Malla Líquida Suave
         </button>
       </div>
 
-      <div class="field">
-        <label><span>Intensidad / Densidad</span><span id="valDensidad">60%</span></label>
-        <input type="range" id="rangeDensidad" min="10" max="100" value="60">
+      <div class="grid-2">
+        <div class="field">
+          <label><span>Densidad</span><span id="valDensidad">65%</span></label>
+          <input type="range" id="rangeDensidad" min="15" max="100" value="65">
+        </div>
+        <div class="field">
+          <label><span>Escala Fondo</span><span id="valEscala">100%</span></label>
+          <input type="range" id="rangeEscala" min="50" max="160" value="100">
+        </div>
       </div>
-      <div class="field">
-        <label><span>Escala de formas</span><span id="valEscala">100%</span></label>
-        <input type="range" id="rangeEscala" min="50" max="160" value="100">
-      </div>
-      <div class="motion-row" style="margin-bottom:18px;">
+      <div class="motion-row" style="margin-bottom:8px;">
         <button class="btn-sec" id="btnToggleAnim">
           <span class="material-symbols-rounded" style="font-size:17px;">pause</span> Pausar
         </button>
         <button class="btn-sec" id="btnShuffleBg">
-          <span class="material-symbols-rounded" style="font-size:17px;">shuffle</span> Variar
+          <span class="material-symbols-rounded" style="font-size:17px;">shuffle</span> Reiniciar
         </button>
       </div>
 
+      <!-- Marca / Logo SVG -->
       <div class="sec-title"><span class="material-symbols-rounded" style="font-size:17px;">verified</span> Marca / Logo SVG</div>
       <div class="field">
         <label>Versión del Logo</label>
@@ -539,12 +624,11 @@
     </div>
   </aside>
 
-  <!-- VISOR CANVAS HD -->
   <main class="preview-stage">
     <canvas id="flyerCanvas" width="2160" height="2160"></canvas>
     <div class="stage-footer">
       <div class="pill-info" id="dimIndicator">
-        <span class="material-symbols-rounded" style="font-size:16px;">photo_size_select_large</span> 2160 × 2160 px (Exportación HD)
+        <span class="material-symbols-rounded" style="font-size:16px;">photo_size_select_large</span> 2160 × 2160 px (1:1 HD)
       </div>
       <div class="pill-info" id="syncStatus">
         <span class="material-symbols-rounded" style="font-size:16px;">sync</span> Sincronizando...
@@ -564,36 +648,41 @@
   let productos = JSON.parse(JSON.stringify(CATALOGO_BASE));
   const cacheImagenes = {};
 
-  // Estado del estudio
-  let formatoActual = "cuadrado"; // cuadrado | publicacion | historia
-  let modoActual = "producto";      // producto | lista | oferta
-  let temaActual = "azul-agua";     // azul-agua | esmeralda | cristal-claro
-  let fondoActual = "burbujas";     // burbujas | ondas | malla | destellos | geometrico
+  let formatoActual = "cuadrado";
+  let modoActual = "producto";
+  let temaActual = "azul-agua";
+  let fondoActual = "ondas-agua";
+  let pillStyleActual = "solido";
   let colorLogoActual = "original";
 
   let animando = true;
   let tiempo = 0;
   let ultimoMs = performance.now();
 
-  // Resoluciones 2x (alta calidad manteniendo proporciones exactas 1:1, 4:5 y 9:16)
   const FORMATOS = {
     cuadrado:    { w: 2160, h: 2160, label: "2160 × 2160 px (1:1 HD)" },
     publicacion: { w: 2160, h: 2700, label: "2160 × 2700 px (4:5 HD)" },
     historia:    { w: 2160, h: 3840, label: "2160 × 3840 px (9:16 HD)" }
   };
 
-  // 3 Paletas corporativas contrastadas
+  // Paletas corporativas con degradados coordinados para Pills
   const TEMAS = {
     "azul-agua": {
       esOscuro: true,
       bg: ["#023e8a", "#0077b6", "#0096c7"],
+      particula1: "rgba(144, 224, 239, 0.35)",
+      particula2: "rgba(56, 176, 0, 0.25)",
+      rippleHsla: (a) => `hsla(198, 88%, 72%, ${a})`,
       titulo: "#ffffff",
       subtitulo: "#caf0f8",
       pillPrimariaBg: "#38b000",
+      pillPrimariaGrad: ["#2b9348", "#55a630"],
       pillPrimariaTxt: "#ffffff",
       pillSecundariaBg: "#03045e",
+      pillSecundariaGrad: ["#023e8a", "#0077b6"],
       pillSecundariaTxt: "#ffffff",
       acentoOferta: "#ffbe0b",
+      acentoOfertaGrad: ["#fb8500", "#ffbe0b"],
       acentoOfertaTxt: "#023e8a",
       listaTxt: "#ffffff",
       listaPrecio: "#90e0ef"
@@ -601,13 +690,19 @@
     "esmeralda": {
       esOscuro: true,
       bg: ["#022c22", "#065f46", "#0d9488"],
+      particula1: "rgba(110, 231, 183, 0.35)",
+      particula2: "rgba(255, 190, 11, 0.22)",
+      rippleHsla: (a) => `hsla(160, 82%, 68%, ${a})`,
       titulo: "#ffffff",
       subtitulo: "#a7f3d0",
       pillPrimariaBg: "#ffbe0b",
+      pillPrimariaGrad: ["#f59e0b", "#fde047"],
       pillPrimariaTxt: "#022c22",
       pillSecundariaBg: "#022c22",
+      pillSecundariaGrad: ["#064e3b", "#047857"],
       pillSecundariaTxt: "#ffffff",
       acentoOferta: "#38b000",
+      acentoOfertaGrad: ["#16a34a", "#4ade80"],
       acentoOfertaTxt: "#ffffff",
       listaTxt: "#ffffff",
       listaPrecio: "#fde047"
@@ -615,13 +710,19 @@
     "cristal-claro": {
       esOscuro: false,
       bg: ["#d8f3fa", "#f4fbfe", "#bde8f7"],
+      particula1: "rgba(0, 150, 199, 0.28)",
+      particula2: "rgba(56, 176, 0, 0.22)",
+      rippleHsla: (a) => `hsla(201, 90%, 45%, ${a * 0.65})`,
       titulo: "#023e8a",
       subtitulo: "#0077b6",
       pillPrimariaBg: "#023e8a",
+      pillPrimariaGrad: ["#023e8a", "#0077b6"],
       pillPrimariaTxt: "#ffffff",
       pillSecundariaBg: "#38b000",
+      pillSecundariaGrad: ["#2b9348", "#38b000"],
       pillSecundariaTxt: "#ffffff",
       acentoOferta: "#38b000",
+      acentoOfertaGrad: ["#2b9348", "#55a630"],
       acentoOfertaTxt: "#ffffff",
       listaTxt: "#0f172a",
       listaPrecio: "#0077b6"
@@ -631,15 +732,15 @@
   const canvas = document.getElementById("flyerCanvas");
   const ctx = canvas.getContext("2d");
 
-  // Buffer para blur real detrás de contenedores glass
   const bgCanvas = document.createElement("canvas");
   const bgCtx = bgCanvas.getContext("2d");
 
-  // Canvas auxiliar para tintar SVGs
+  const gooCanvas = document.createElement("canvas");
+  const gooCtx = gooCanvas.getContext("2d");
+
   const tintCanvas = document.createElement("canvas");
   const tintCtx = tintCanvas.getContext("2d");
 
-  // Referencias DOM
   const selectCat = document.getElementById("selectCategoria");
   const selectProd = document.getElementById("selectProducto");
   const editTag = document.getElementById("editTag");
@@ -651,21 +752,69 @@
   const rangeDensidad = document.getElementById("rangeDensidad");
   const rangeEscala = document.getElementById("rangeEscala");
 
-  // Precargar logos
+  // Referencias de controles de estilo
+  const rangeGlassBlur = document.getElementById("rangeGlassBlur");
+  const rangeGlassAlpha = document.getElementById("rangeGlassAlpha");
+  const rangeGlassBorder = document.getElementById("rangeGlassBorder");
+  const rangeGlassGlow = document.getElementById("rangeGlassGlow");
+  const rangeGlassRadius = document.getElementById("rangeGlassRadius");
+  const rangeGlassShadow = document.getElementById("rangeGlassShadow");
+  const rangePillRadius = document.getElementById("rangePillRadius");
+  const rangePillShadow = document.getElementById("rangePillShadow");
+  const rangeTitleScale = document.getElementById("rangeTitleScale");
+  const rangePriceScale = document.getElementById("rangePriceScale");
+
   cargarImagen("./img/logocolor.svg");
   cargarImagen("./img/logo%20completo.svg");
   cargarImagen("./img/iconologo.svg");
 
-  // Burbujas / partículas base
-  const particulas = Array.from({ length: 14 }, (_, i) => ({
-    x: ((i * 0.19 + 0.11) % 0.92) + 0.04,
-    y: ((i * 0.27 + 0.09) % 0.92) + 0.04,
-    r: 65 + (i % 4) * 42,
-    vx: (i % 2 === 0 ? 1 : -1) * (0.35 + (i % 3) * 0.18),
-    vy: (i % 3 === 0 ? -1 : 1) * (0.4 + (i % 2) * 0.22)
+  // Partículas de fondos
+  let ripples = [];
+  function crearRipple(prewarm = false) {
+    const startLife = 24 + Math.random() * 14;
+    const life = prewarm ? Math.random() * startLife : startLife;
+    return {
+      x: Math.random(),
+      y: Math.random(),
+      startRadius: 8 + Math.random() * 24,
+      startAlpha: 0.42,
+      startLife,
+      life
+    };
+  }
+  for (let i = 0; i < 38; i++) ripples.push(crearRipple(true));
+
+  const gooParticles = Array.from({ length: 65 }, (_, i) => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 36 + (i % 5) * 22,
+    ampY: 160 + (i % 3) * 90,
+    ampX: 50 + (i % 4) * 30,
+    speed: 0.35 + (i % 7) * 0.08,
+    phase: i * 0.73,
+    isGreen: i % 4 === 0
   }));
 
-  // Navegación por pestañas
+  const popBubbles = Array.from({ length: 24 }, (_, i) => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 65 + (i % 5) * 48,
+    vx: (i % 2 === 0 ? 1 : -1) * (0.04 + (i % 4) * 0.018),
+    vy: (i % 3 === 0 ? -1 : 1) * (0.04 + (i % 3) * 0.02),
+    phase: i * 1.1
+  }));
+
+  const effBubbles = Array.from({ length: 75 }, (_, i) => ({
+    x: Math.random(),
+    offset: Math.random(),
+    r: 8 + (i % 5) * 6,
+    speed: 0.08 + (i % 6) * 0.028,
+    wobbleFreq: 4 + (i % 4) * 1.5,
+    wobbleAmp: 10 + (i % 3) * 8,
+    phase: i * 0.9
+  }));
+
+  // Navegación UI
   document.querySelectorAll(".nav-tab").forEach(tab => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
@@ -675,7 +824,6 @@
     });
   });
 
-  // Selector de Formato
   document.querySelectorAll(".fmt-card").forEach(card => {
     card.addEventListener("click", () => {
       document.querySelectorAll(".fmt-card").forEach(c => c.classList.remove("active"));
@@ -686,7 +834,6 @@
     });
   });
 
-  // Selector de Modo de diseño
   document.querySelectorAll(".mode-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
@@ -702,25 +849,32 @@
 
       if (esLista) {
         editTag.value = "LISTA DE PRECIOS";
-      } else if (esOferta) {
-        editTag.value = "OFERTA DESTACADA";
-        sincronizarCamposTexto();
       } else {
         sincronizarCamposTexto();
       }
     });
   });
 
-  // Selector de Tema corporativo
   document.querySelectorAll(".theme-card").forEach(card => {
     card.addEventListener("click", () => {
       document.querySelectorAll(".theme-card").forEach(c => c.classList.remove("active"));
       card.classList.add("active");
       temaActual = card.dataset.theme;
+      // Ajustar opacidad vidrio sugerida según tema claro u oscuro
+      const esOscuro = TEMAS[temaActual].esOscuro;
+      rangeGlassAlpha.value = esOscuro ? 22 : 68;
+      document.getElementById("valGlassAlpha").textContent = `${rangeGlassAlpha.value}%`;
     });
   });
 
-  // Selector de Fondo
+  document.querySelectorAll(".seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      pillStyleActual = btn.dataset.pillstyle;
+    });
+  });
+
   document.querySelectorAll(".bg-card").forEach(card => {
     card.addEventListener("click", () => {
       document.querySelectorAll(".bg-card").forEach(c => c.classList.remove("active"));
@@ -729,7 +883,6 @@
     });
   });
 
-  // Selector de Color de Logo
   document.querySelectorAll(".swatch").forEach(sw => {
     sw.addEventListener("click", () => {
       document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
@@ -738,10 +891,25 @@
     });
   });
 
-  // Sliders
-  rangeDensidad.addEventListener("input", () => document.getElementById("valDensidad").textContent = `${rangeDensidad.value}%`);
-  rangeEscala.addEventListener("input", () => document.getElementById("valEscala").textContent = `${rangeEscala.value}%`);
-  rangeLogoSize.addEventListener("input", () => document.getElementById("logoSizeVal").textContent = `${rangeLogoSize.value} px`);
+  // Listeners de etiquetas de sliders
+  const bindRange = (el, labelId, suffix) => {
+    el.addEventListener("input", () => {
+      document.getElementById(labelId).textContent = `${el.value}${suffix}`;
+    });
+  };
+  bindRange(rangeGlassBlur, "valGlassBlur", " px");
+  bindRange(rangeGlassAlpha, "valGlassAlpha", "%");
+  bindRange(rangeGlassBorder, "valGlassBorder", " px");
+  bindRange(rangeGlassGlow, "valGlassGlow", "%");
+  bindRange(rangeGlassRadius, "valGlassRadius", " px");
+  bindRange(rangeGlassShadow, "valGlassShadow", "%");
+  bindRange(rangePillRadius, "valPillRadius", "%");
+  bindRange(rangePillShadow, "valPillShadow", "%");
+  bindRange(rangeTitleScale, "valTitleScale", "%");
+  bindRange(rangePriceScale, "valPriceScale", "%");
+  bindRange(rangeDensidad, "valDensidad", "%");
+  bindRange(rangeEscala, "valEscala", "%");
+  bindRange(rangeLogoSize, "logoSizeVal", " px");
 
   document.getElementById("btnToggleAnim").addEventListener("click", (e) => {
     animando = !animando;
@@ -749,9 +917,12 @@
       ? `<span class="material-symbols-rounded" style="font-size:17px;">pause</span> Pausar`
       : `<span class="material-symbols-rounded" style="font-size:17px;">play_arrow</span> Reanudar`;
   });
-  document.getElementById("btnShuffleBg").addEventListener("click", () => { tiempo += 2.7; });
+  document.getElementById("btnShuffleBg").addEventListener("click", () => {
+    tiempo += 3.2;
+    ripples = Array.from({ length: 38 }, () => crearRipple(true));
+  });
 
-  // Conexión Firebase
+  // Firebase Sync
   db.ref("aromalimpio/productos").on("value", (snap) => {
     const data = snap.val();
     if (data && Array.isArray(data)) {
@@ -823,70 +994,123 @@
   }
 
   function roundRect(c, x, y, w, h, r) {
+    const safeR = Math.max(0, Math.min(r, w / 2, h / 2));
     c.beginPath();
-    c.moveTo(x + r, y);
-    c.arcTo(x + w, y, x + w, y + h, r);
-    c.arcTo(x + w, y + h, x, y + h, r);
-    c.arcTo(x, y + h, x, y, r);
-    c.arcTo(x, y, x + w, y, r);
+    c.moveTo(x + safeR, y);
+    c.arcTo(x + w, y, x + w, y + h, safeR);
+    c.arcTo(x + w, y + h, x, y + h, safeR);
+    c.arcTo(x, y + h, x, y, safeR);
+    c.arcTo(x, y, x + w, y, safeR);
     c.closePath();
   }
 
-  // Contenedor esmerilado con blur real (escalado a resolución HD 2160px)
-  function drawFrostedBox(c, x, y, w, h, r, esOscuro) {
-    c.save();
-    c.shadowColor = esOscuro ? "rgba(2, 24, 68, 0.30)" : "rgba(0, 119, 182, 0.14)";
-    c.shadowBlur = 55;
-    c.shadowOffsetY = 24;
-    roundRect(c, x, y, w, h, r);
-    c.fillStyle = esOscuro ? "rgba(255, 255, 255, 0.13)" : "rgba(255, 255, 255, 0.45)";
-    c.fill();
-    c.shadowColor = "transparent";
+  // CONTENEDOR ESMERILADO PARAMETRIZABLE (Blur, Opacidad, Borde, Brillo, Radius y Sombra)
+  function drawFrostedBox(c, x, y, w, h, defaultRadius, esOscuro, forceCircle = false) {
+    const blurPx = Number(rangeGlassBlur.value);
+    const alphaVal = Number(rangeGlassAlpha.value) / 100;
+    const borderW = Number(rangeGlassBorder.value);
+    const glowVal = Number(rangeGlassGlow.value) / 100;
+    const shadowVal = Number(rangeGlassShadow.value) / 100;
+    const userR = Number(rangeGlassRadius.value);
+    const r = forceCircle ? Math.min(w, h) / 2 : userR;
 
+    c.save();
+
+    // Sombra exterior configurable
+    if (shadowVal > 0) {
+      c.shadowColor = esOscuro
+        ? `rgba(2, 24, 68, ${0.48 * shadowVal})`
+        : `rgba(0, 119, 182, ${0.26 * shadowVal})`;
+      c.shadowBlur = 75 * shadowVal;
+      c.shadowOffsetY = 30 * shadowVal;
+      roundRect(c, x, y, w, h, r);
+      c.fillStyle = `rgba(255, 255, 255, ${Math.max(0.04, alphaVal * 0.5)})`;
+      c.fill();
+      c.shadowColor = "transparent";
+    }
+
+    // Recorte y desenfoque gaussiano real del fondo
     c.save();
     roundRect(c, x, y, w, h, r);
     c.clip();
-    c.filter = "blur(42px)";
-    c.drawImage(bgCanvas, -40, -40, bgCanvas.width + 80, bgCanvas.height + 80);
-    c.filter = "none";
-
-    const glassGrad = c.createLinearGradient(x, y, x + w, y + h);
-    if (esOscuro) {
-      glassGrad.addColorStop(0, "rgba(255, 255, 255, 0.22)");
-      glassGrad.addColorStop(1, "rgba(255, 255, 255, 0.08)");
-    } else {
-      glassGrad.addColorStop(0, "rgba(255, 255, 255, 0.78)");
-      glassGrad.addColorStop(1, "rgba(255, 255, 255, 0.52)");
+    if (blurPx > 0) {
+      c.filter = `blur(${blurPx}px)`;
+      const pad = blurPx + 10;
+      c.drawImage(bgCanvas, -pad, -pad, bgCanvas.width + pad * 2, bgCanvas.height + pad * 2);
+      c.filter = "none";
     }
+
+    // Velo esmerilado translúcido
+    const glassGrad = c.createLinearGradient(x, y, x + w, y + h);
+    glassGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.95, alphaVal * 1.15)})`);
+    glassGrad.addColorStop(1, `rgba(255, 255, 255, ${Math.max(0.02, alphaVal * 0.65)})`);
     c.fillStyle = glassGrad;
     c.fillRect(x, y, w, h);
     c.restore();
 
-    const borderGrad = c.createLinearGradient(x, y, x + w, y + h);
-    borderGrad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
-    borderGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.32)");
-    borderGrad.addColorStop(1, "rgba(255, 255, 255, 0.78)");
-    c.lineWidth = 4;
-    c.strokeStyle = borderGrad;
-    roundRect(c, x, y, w, h, r);
-    c.stroke();
+    // Borde brillante configurable
+    if (borderW > 0 && glowVal > 0) {
+      const borderGrad = c.createLinearGradient(x, y, x + w, y + h);
+      borderGrad.addColorStop(0, `rgba(255, 255, 255, ${0.98 * glowVal})`);
+      borderGrad.addColorStop(0.5, `rgba(255, 255, 255, ${0.28 * glowVal})`);
+      borderGrad.addColorStop(1, `rgba(255, 255, 255, ${0.85 * glowVal})`);
+      c.lineWidth = borderW;
+      c.strokeStyle = borderGrad;
+      roundRect(c, x, y, w, h, r);
+      c.stroke();
+    }
+
     c.restore();
   }
 
-  function drawPill(c, text, cx, cy, bgColor, textColor, fontSize = 64, padX = 72, padY = 32) {
+  // PILL / CONTENEDOR DE PRECIO PARAMETRIZABLE (Sólido, Degradado o Brillo Glow)
+  function drawPill(c, text, cx, cy, bgColor, textColor, fontSize = 64, padX = 72, padY = 32, gradColors = null) {
     if (!text) return;
+    const pillRoundPct = Number(rangePillRadius.value) / 100;
+    const pillShadowPct = Number(rangePillShadow.value) / 100;
+
     c.save();
     c.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
     const metrics = c.measureText(text);
     const w = metrics.width + padX * 2;
     const h = fontSize + padY * 2;
-    c.shadowColor = "rgba(0,0,0,0.18)";
-    c.shadowBlur = 24;
-    c.shadowOffsetY = 10;
-    c.fillStyle = bgColor;
-    roundRect(c, cx - w / 2, cy - h / 2, w, h, h / 2);
+    const r = (h / 2) * pillRoundPct;
+    const x = cx - w / 2;
+    const y = cy - h / 2;
+
+    // Sombra o halo glow
+    if (pillStyleActual === "glow") {
+      c.shadowColor = gradColors ? gradColors[1] : bgColor;
+      c.shadowBlur = 48 * Math.max(0.35, pillShadowPct);
+      c.shadowOffsetY = 0;
+    } else if (pillShadowPct > 0) {
+      c.shadowColor = `rgba(0, 0, 0, ${0.38 * pillShadowPct})`;
+      c.shadowBlur = 40 * pillShadowPct;
+      c.shadowOffsetY = 16 * pillShadowPct;
+    }
+
+    // Relleno según estilo seleccionado
+    if (pillStyleActual === "degradado" && gradColors) {
+      const pGrad = c.createLinearGradient(x, y, x + w, y + h);
+      pGrad.addColorStop(0, gradColors[0]);
+      pGrad.addColorStop(1, gradColors[1]);
+      c.fillStyle = pGrad;
+    } else {
+      c.fillStyle = bgColor;
+    }
+
+    roundRect(c, x, y, w, h, r);
     c.fill();
     c.shadowColor = "transparent";
+
+    // Borde sutil brillante en modo degradado o glow
+    if (pillStyleActual !== "solido") {
+      c.lineWidth = 3;
+      c.strokeStyle = "rgba(255, 255, 255, 0.55)";
+      roundRect(c, x, y, w, h, r);
+      c.stroke();
+    }
+
     c.fillStyle = textColor;
     c.textAlign = "center";
     c.textBaseline = "middle";
@@ -894,14 +1118,12 @@
     c.restore();
   }
 
-  // Renderizado del Logo SVG con tintado opcional de color
   function dibujarLogo(W, H, margenInferior) {
     const src = selectLogo.value;
     if (src === "none") return;
     const logo = cacheImagenes[src];
     if (!logo || !logo.width) return;
 
-    // Multiplicamos x2 porque el lienzo trabaja en 2160px HD
     const lw = (Number(rangeLogoSize.value) || 220) * 2;
     const ratio = (logo.height || logo.naturalHeight || 1) / (logo.width || logo.naturalWidth || 1);
     const lh = lw * ratio;
@@ -923,8 +1145,7 @@
     }
   }
 
-  // Catálogo de 5 Fondos Parametrizables
-  function dibujarFondoCatalogo(c, W, H, t, tema) {
+  function dibujarFondoCatalogo(c, W, H, t, dt, tema) {
     const grad = c.createLinearGradient(0, 0, W * 0.3, H);
     grad.addColorStop(0, tema.bg[0]);
     grad.addColorStop(0.55, tema.bg[1]);
@@ -932,98 +1153,154 @@
     c.fillStyle = grad;
     c.fillRect(0, 0, W, H);
 
-    const densidad = Number(rangeDensidad.value) / 100; // 0.1 a 1.0
-    const escala = Number(rangeEscala.value) / 100;     // 0.5 a 1.6
+    const densidad = Number(rangeDensidad.value) / 100;
+    const escala = Number(rangeEscala.value) / 100;
     const esOscuro = tema.esOscuro;
 
-    if (fondoActual === "burbujas") {
-      const cant = Math.max(3, Math.round(particulas.length * densidad));
-      for (let i = 0; i < cant; i++) {
-        const b = particulas[i];
-        const r = b.r * 2 * escala;
-        const bx = b.x * W + Math.sin(t * b.vx + i) * 55;
-        const by = b.y * H + Math.cos(t * b.vy + i * 1.3) * 55;
-
-        const bGrad = c.createRadialGradient(bx - r * 0.3, by - r * 0.3, r * 0.05, bx, by, r);
-        if (esOscuro) {
-          bGrad.addColorStop(0, "rgba(255,255,255,0.14)");
-          bGrad.addColorStop(0.75, "rgba(144,224,239,0.05)");
-          bGrad.addColorStop(1, "rgba(255,255,255,0.12)");
-        } else {
-          bGrad.addColorStop(0, "rgba(255,255,255,0.7)");
-          bGrad.addColorStop(0.7, "rgba(0,150,199,0.08)");
-          bGrad.addColorStop(1, "rgba(0,119,182,0.16)");
+    if (fondoActual === "ondas-agua") {
+      const activos = Math.max(8, Math.round(ripples.length * densidad));
+      for (let i = 0; i < activos; i++) {
+        const p = ripples[i];
+        if (animando) {
+          p.life -= dt * 6.5;
+          if (p.life <= 0) {
+            ripples[i] = crearRipple(false);
+            continue;
+          }
         }
-        c.fillStyle = bGrad;
+        const progreso = 1 - (p.life / p.startLife);
+        const alpha = p.startAlpha * (p.life / p.startLife);
+        const radius = (p.startRadius + progreso * 240) * escala;
+
+        c.beginPath();
+        c.arc(p.x * W, p.y * H, radius, 0, Math.PI * 2);
+        c.fillStyle = tema.rippleHsla(alpha * 0.45);
+        c.fill();
+        c.lineWidth = 3 * escala;
+        c.strokeStyle = tema.rippleHsla(alpha * 0.9);
+        c.stroke();
+      }
+    } else if (fondoActual === "goo") {
+      const targetH = Math.round(540 * (H / W));
+      if (gooCanvas.width !== 540 || gooCanvas.height !== targetH) {
+        gooCanvas.width = 540;
+        gooCanvas.height = targetH;
+      }
+      const gw = gooCanvas.width;
+      const gh = gooCanvas.height;
+      gooCtx.clearRect(0, 0, gw, gh);
+
+      const cant = Math.max(12, Math.round(gooParticles.length * densidad));
+      gooCtx.save();
+      gooCtx.filter = "blur(14px)";
+      for (let i = 0; i < cant; i++) {
+        const gp = gooParticles[i];
+        const gx = gp.x * gw + Math.cos(t * gp.speed + gp.phase) * (gp.ampX * 0.25);
+        const gy = gp.y * gh + Math.sin(t * gp.speed + gp.phase) * (gp.ampY * 0.25);
+        const gr = gp.r * 0.32 * escala;
+
+        gooCtx.beginPath();
+        gooCtx.arc(gx, gy, gr, 0, Math.PI * 2);
+        gooCtx.fillStyle = gp.isGreen ? tema.particula2 : tema.particula1;
+        gooCtx.fill();
+      }
+      gooCtx.restore();
+
+      c.save();
+      c.filter = "contrast(165%)";
+      c.drawImage(gooCanvas, 0, 0, W, H);
+      c.restore();
+    } else if (fondoActual === "burbujas-pop") {
+      const cant = Math.max(5, Math.round(popBubbles.length * densidad));
+      for (let i = 0; i < cant; i++) {
+        const b = popBubbles[i];
+        const r = b.r * 1.65 * escala;
+        const bx = ((b.x + Math.sin(t * b.vx * 6 + b.phase) * 0.14 + 1) % 1) * W;
+        const by = ((b.y + Math.cos(t * b.vy * 6 + b.phase) * 0.14 + 1) % 1) * H;
+
+        const bodyGrad = c.createRadialGradient(bx - r * 0.25, by - r * 0.25, r * 0.05, bx, by, r);
+        if (esOscuro) {
+          bodyGrad.addColorStop(0, "rgba(255, 255, 255, 0.04)");
+          bodyGrad.addColorStop(0.7, "rgba(144, 224, 239, 0.12)");
+          bodyGrad.addColorStop(0.94, "rgba(56, 176, 0, 0.22)");
+          bodyGrad.addColorStop(1, "rgba(255, 255, 255, 0.35)");
+        } else {
+          bodyGrad.addColorStop(0, "rgba(255, 255, 255, 0.35)");
+          bodyGrad.addColorStop(0.72, "rgba(0, 150, 199, 0.12)");
+          bodyGrad.addColorStop(0.95, "rgba(56, 176, 0, 0.20)");
+          bodyGrad.addColorStop(1, "rgba(2, 62, 138, 0.28)");
+        }
+        c.fillStyle = bodyGrad;
         c.beginPath();
         c.arc(bx, by, r, 0, Math.PI * 2);
         c.fill();
 
-        c.fillStyle = esOscuro ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.8)";
+        c.save();
+        c.translate(bx - r * 0.38, by - r * 0.38);
+        c.rotate(-Math.PI / 4);
+        c.fillStyle = esOscuro ? "rgba(255, 255, 255, 0.32)" : "rgba(255, 255, 255, 0.85)";
         c.beginPath();
-        c.arc(bx - r * 0.35, by - r * 0.35, r * 0.13, 0, Math.PI * 2);
+        c.ellipse(0, 0, r * 0.26, r * 0.11, 0, 0, Math.PI * 2);
         c.fill();
+        c.restore();
       }
-    } else if (fondoActual === "ondas") {
-      const capas = Math.max(2, Math.round(6 * densidad));
-      for (let k = 0; k < capas; k++) {
+    } else if (fondoActual === "efervescentes") {
+      const cant = Math.max(15, Math.round(effBubbles.length * densidad));
+      for (let i = 0; i < cant; i++) {
+        const eb = effBubbles[i];
+        const progreso = (eb.offset + t * eb.speed) % 1;
+        const by = H * (1 - progreso);
+        const wobble = Math.sin(t * eb.wobbleFreq + eb.phase) * eb.wobbleAmp * escala;
+        const bx = eb.x * W + wobble;
+        const r = eb.r * 1.8 * escala;
+        const fade = Math.sin(progreso * Math.PI);
+
+        c.save();
+        c.globalAlpha = fade * 0.85;
         c.beginPath();
-        const yBase = H * (0.18 + k * 0.15);
-        c.moveTo(0, H);
-        for (let x = 0; x <= W; x += 40) {
-          const y = yBase + Math.sin(x * 0.0022 * escala + t * 1.1 + k * 1.4) * (95 * escala);
-          c.lineTo(x, y);
-        }
-        c.lineTo(W, H);
-        c.closePath();
-        c.fillStyle = esOscuro
-          ? `rgba(255, 255, 255, ${0.03 + k * 0.012})`
-          : `rgba(0, 119, 182, ${0.03 + k * 0.012})`;
+        c.arc(bx, by, r, 0, Math.PI * 2);
+        c.fillStyle = esOscuro ? "rgba(255, 255, 255, 0.22)" : "rgba(0, 119, 182, 0.18)";
         c.fill();
+        c.lineWidth = 2.5;
+        c.strokeStyle = esOscuro ? "rgba(255, 255, 255, 0.55)" : "rgba(2, 62, 138, 0.38)";
+        c.stroke();
+        c.restore();
       }
     } else if (fondoActual === "malla") {
       const cant = Math.max(2, Math.round(5 * densidad));
       for (let i = 0; i < cant; i++) {
         const mx = W * (0.2 + (i * 0.22) % 0.7) + Math.sin(t * 0.6 + i) * 140;
         const my = H * (0.2 + (i * 0.31) % 0.7) + Math.cos(t * 0.5 + i) * 140;
-        const mr = 550 * escala;
+        const mr = 620 * escala;
         const mGrad = c.createRadialGradient(mx, my, 20, mx, my, mr);
-        mGrad.addColorStop(0, esOscuro ? "rgba(144, 224, 239, 0.22)" : "rgba(56, 189, 248, 0.25)");
+        mGrad.addColorStop(0, i % 2 === 0 ? tema.particula1 : tema.particula2);
         mGrad.addColorStop(1, "rgba(0,0,0,0)");
         c.fillStyle = mGrad;
         c.fillRect(0, 0, W, H);
       }
-    } else if (fondoActual === "destellos") {
-      const cant = Math.max(6, Math.round(28 * densidad));
-      for (let i = 0; i < cant; i++) {
-        const dx = ((i * 317 + t * 35) % W);
-        const dy = ((i * 523 - t * 25 + H * 10) % H);
-        const dr = (10 + (i % 4) * 12) * escala;
-        c.fillStyle = esOscuro
-          ? `rgba(255, 255, 255, ${0.08 + (i % 3) * 0.06})`
-          : `rgba(0, 119, 182, ${0.08 + (i % 3) * 0.05})`;
-        c.beginPath();
-        c.arc(dx, dy, dr, 0, Math.PI * 2);
-        c.fill();
-      }
-    } else if (fondoActual === "geometrico") {
-      c.save();
-      c.strokeStyle = esOscuro ? "rgba(255,255,255,0.08)" : "rgba(2,62,138,0.08)";
-      c.lineWidth = 4;
-      const rings = Math.max(2, Math.round(6 * densidad));
-      for (let r = 1; r <= rings; r++) {
-        const rad = r * 260 * escala + Math.sin(t + r) * 20;
-        c.beginPath();
-        c.arc(W / 2, H / 2, rad, 0, Math.PI * 2);
-        c.stroke();
-      }
-      c.restore();
     }
+  }
+
+  // Helper para dividir texto en 2 líneas si excede el ancho disponible
+  function partirEnDosLineas(c, texto, maxWidth) {
+    const palabras = texto.split(" ");
+    let linea1 = "";
+    let linea2 = "";
+    for (let i = 0; i < palabras.length; i++) {
+      const prueba = linea1 ? `${linea1} ${palabras[i]}` : palabras[i];
+      if (c.measureText(prueba).width <= maxWidth || !linea1) {
+        linea1 = prueba;
+      } else {
+        linea2 = palabras.slice(i).join(" ");
+        break;
+      }
+    }
+    return linea2 ? [linea1, linea2] : [linea1];
   }
 
   // BUCLE PRINCIPAL DE RENDERIZADO HD
   function renderLoop(now) {
-    const dt = (now - ultimoMs) * 0.001;
+    const dt = Math.min((now - ultimoMs) * 0.001, 0.1);
     ultimoMs = now;
     if (animando) tiempo += dt;
 
@@ -1045,11 +1322,9 @@
     const imgProd = cacheImagenes[`./img/${prod.imagen}`] || cacheImagenes["./img/placeholder.png"];
     if (!cacheImagenes[`./img/${prod.imagen}`]) cargarImagen(`./img/${prod.imagen}`);
 
-    // 1. Fondo en buffer y volcado al canvas
-    dibujarFondoCatalogo(bgCtx, W, H, tiempo, tema);
+    dibujarFondoCatalogo(bgCtx, W, H, tiempo, dt, tema);
     ctx.drawImage(bgCanvas, 0, 0);
 
-    // 2. Componer según modo elegido
     if (modoActual === "lista") {
       renderModoLista(W, H, tema);
     } else if (modoActual === "oferta") {
@@ -1061,31 +1336,32 @@
     requestAnimationFrame(renderLoop);
   }
 
-  // MODO 1: PRODUCTO O COMBO (Adaptable a 1:1, 4:5 y 9:16)
+  // MODO 1: PRODUCTO O COMBO
   function renderModoProducto(W, H, prod, imgProd, tema) {
     const tagTxt = editTag.value.trim().toUpperCase();
     const titTxt = editTitulo.value.trim().toUpperCase();
     const subTxt = editSubtitulo.value.trim();
+    const titleScale = Number(rangeTitleScale.value) / 100;
+    const priceScale = Number(rangePriceScale.value) / 100;
 
-    // Posiciones proporcionales según el alto del formato
     const topPad = H * 0.095;
     if (tagTxt) {
-      drawPill(ctx, tagTxt, W / 2, topPad, tema.pillPrimariaBg, tema.pillPrimariaTxt, 52, 64, 24);
+      drawPill(ctx, tagTxt, W / 2, topPad, tema.pillPrimariaBg, tema.pillPrimariaTxt, Math.round(52 * titleScale), 64, 24, tema.pillPrimariaGrad);
     }
 
     ctx.fillStyle = tema.titulo;
     ctx.textAlign = "center";
-    ctx.font = `900 ${titTxt.length > 20 ? 104 : 126}px "Plus Jakarta Sans", sans-serif`;
+    const baseTit = titTxt.length > 20 ? 104 : 126;
+    ctx.font = `900 ${Math.round(baseTit * titleScale)}px "Plus Jakarta Sans", sans-serif`;
     ctx.fillText(titTxt, W / 2, topPad + 175);
 
     ctx.fillStyle = tema.subtitulo;
-    ctx.font = `700 64px "Plus Jakarta Sans", sans-serif`;
+    ctx.font = `700 ${Math.round(64 * titleScale)}px "Plus Jakarta Sans", sans-serif`;
     ctx.fillText(subTxt, W / 2, topPad + 275);
 
-    // Contenedor esmerilado central
     const boxSize = formatoActual === "historia" ? 1360 : (formatoActual === "publicacion" ? 1120 : 900);
     const boxY = topPad + 365;
-    drawFrostedBox(ctx, (W - boxSize) / 2, boxY, boxSize, boxSize, 96, tema.esOscuro);
+    drawFrostedBox(ctx, (W - boxSize) / 2, boxY, boxSize, boxSize, 96, tema.esOscuro, false);
 
     if (imgProd) {
       const pad = 80;
@@ -1096,13 +1372,45 @@
       ctx.drawImage(imgProd, (W - iw) / 2, boxY + (boxSize - ih) / 2, iw, ih);
     }
 
-    // Bloque de precios
     const priceY = boxY + boxSize + (formatoActual === "historia" ? 240 : 165);
     if (prod.precioTarjeta) {
-      drawPill(ctx, `EFECT / TRANSF: ${formatearPrecio(prod.precio)}`, W / 2, priceY - 40, tema.pillPrimariaBg, tema.pillPrimariaTxt, 78, 84, 34);
-      drawPill(ctx, `TARJETA CRÉD / DÉB: ${formatearPrecio(prod.precioTarjeta)}`, W / 2, priceY + 130, tema.pillSecundariaBg, tema.pillSecundariaTxt, 58, 72, 26);
+      drawPill(
+        ctx,
+        `EFECT / TRANSF: ${formatearPrecio(prod.precio)}`,
+        W / 2,
+        priceY - 40,
+        tema.pillPrimariaBg,
+        tema.pillPrimariaTxt,
+        Math.round(78 * priceScale),
+        84,
+        34,
+        tema.pillPrimariaGrad
+      );
+      drawPill(
+        ctx,
+        `TARJETA CRÉD / DÉB: ${formatearPrecio(prod.precioTarjeta)}`,
+        W / 2,
+        priceY + 130,
+        tema.pillSecundariaBg,
+        tema.pillSecundariaTxt,
+        Math.round(58 * priceScale),
+        72,
+        26,
+        tema.pillSecundariaGrad
+      );
     } else {
-      drawPill(ctx, formatearPrecio(prod.precio), W / 2, priceY + 15, tema.pillPrimariaBg, tema.pillPrimariaTxt, 142, 120, 42);
+      drawPill(
+        ctx,
+        formatearPrecio(prod.precio),
+        W / 2,
+        priceY + 15,
+        tema.pillPrimariaBg,
+        tema.pillPrimariaTxt,
+        Math.round(142 * priceScale),
+        120,
+        42,
+        tema.pillPrimariaGrad
+      );
       if (prod.codigo) {
         ctx.fillStyle = tema.subtitulo;
         ctx.font = `700 46px "Plus Jakarta Sans", sans-serif`;
@@ -1113,75 +1421,117 @@
     dibujarLogo(W, H, formatoActual === "historia" ? 140 : 65);
   }
 
-  // MODO 2: LISTA POR CATEGORÍA (Adaptable a 1:1, 4:5 y 9:16)
+  // MODO 2: LISTA POR CATEGORÍA (Texto completo auto-escalado o salto de línea sin puntos suspensivos)
   function renderModoLista(W, H, tema) {
     const cat = selectCat.value || "Químicos";
     const items = productos.filter(p => p.categoria === cat);
     const tagTxt = editTag.value.trim().toUpperCase();
+    const titleScale = Number(rangeTitleScale.value) / 100;
+    const priceScale = Number(rangePriceScale.value) / 100;
 
     const topPad = H * 0.08;
     if (tagTxt) {
-      drawPill(ctx, tagTxt, W / 2, topPad, tema.pillPrimariaBg, tema.pillPrimariaTxt, 46, 56, 22);
+      drawPill(ctx, tagTxt, W / 2, topPad, tema.pillPrimariaBg, tema.pillPrimariaTxt, Math.round(46 * titleScale), 56, 22, tema.pillPrimariaGrad);
     }
 
     ctx.fillStyle = tema.titulo;
     ctx.textAlign = "center";
-    ctx.font = `900 112px "Plus Jakarta Sans", sans-serif`;
+    ctx.font = `900 ${Math.round(112 * titleScale)}px "Plus Jakarta Sans", sans-serif`;
     ctx.fillText(cat.toUpperCase(), W / 2, topPad + 160);
 
     const cardTop = topPad + 235;
     const logoSpace = (Number(rangeLogoSize.value) || 220) * 1.4 + 140;
     const cardH = H - cardTop - logoSpace;
 
-    drawFrostedBox(ctx, 130, cardTop, W - 260, cardH, 72, tema.esOscuro);
+    drawFrostedBox(ctx, 130, cardTop, W - 260, cardH, 72, tema.esOscuro, false);
 
     const maxVisible = formatoActual === "historia" ? 18 : 14;
     const listaMostrar = items.slice(0, maxVisible);
-    const step = Math.min(125, Math.floor((cardH - 90) / Math.max(listaMostrar.length, 1)));
-    let y = cardTop + 85;
+    const rowH = Math.min(138, Math.floor((cardH - 80) / Math.max(listaMostrar.length, 1)));
+    let rowTop = cardTop + 40;
 
     listaMostrar.forEach((item, idx) => {
+      const centerY = rowTop + rowH / 2;
+
       if (idx % 2 === 0) {
         ctx.fillStyle = tema.esOscuro ? "rgba(255,255,255,0.09)" : "rgba(0,119,182,0.08)";
-        roundRect(ctx, 175, y - step * 0.62, W - 350, step * 0.88, 26);
+        roundRect(ctx, 175, rowTop + 4, W - 350, rowH - 8, 24);
         ctx.fill();
       }
-      ctx.textAlign = "left";
-      ctx.fillStyle = tema.listaTxt;
-      ctx.font = `800 48px "Plus Jakarta Sans", sans-serif`;
-      const titulo = `${item.nombre} · ${item.presentacion}`;
-      ctx.fillText(titulo.length > 35 ? titulo.slice(0, 34) + "…" : titulo, 215, y);
+
+      // 1. Medir ancho exacto del precio a la derecha
+      const precioTxt = formatearPrecio(item.precio);
+      const precioFont = Math.round(50 * priceScale);
+      ctx.font = `900 ${precioFont}px "Plus Jakarta Sans", sans-serif`;
+      const precioW = ctx.measureText(precioTxt).width;
 
       ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
       ctx.fillStyle = tema.listaPrecio;
-      ctx.font = `900 52px "Plus Jakarta Sans", sans-serif`;
-      ctx.fillText(formatearPrecio(item.precio), W - 215, y);
+      ctx.fillText(precioTxt, W - 215, centerY);
 
-      y += step;
+      // 2. Calcular espacio libre real para el nombre del producto
+      const maxTextWidth = (W - 430) - precioW - 45;
+      const tituloCompleto = `${item.nombre} · ${item.presentacion}`;
+      let fontSize = Math.round(46 * titleScale);
+      ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+
+      // Reducir tamaño de letra progresivamente si no entra en 1 línea
+      while (ctx.measureText(tituloCompleto).width > maxTextWidth && fontSize > 33) {
+        fontSize -= 2;
+        ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+      }
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = tema.listaTxt;
+
+      // Si aun con el tamaño mínimo no cabe en 1 línea, partir en 2 líneas completas sin "..."
+      if (ctx.measureText(tituloCompleto).width > maxTextWidth) {
+        const lineas = partirEnDosLineas(ctx, tituloCompleto, maxTextWidth);
+        if (lineas.length > 1) {
+          const lineOffset = fontSize * 0.56;
+          ctx.fillText(lineas[0], 215, centerY - lineOffset);
+          ctx.fillText(lineas[1], 215, centerY + lineOffset);
+        } else {
+          ctx.fillText(lineas[0], 215, centerY);
+        }
+      } else {
+        ctx.fillText(tituloCompleto, 215, centerY);
+      }
+
+      rowTop += rowH;
     });
 
     dibujarLogo(W, H, 55);
   }
 
-  // MODO 3: OFERTA DESTACADA (Diseño distintivo de alto impacto)
+  // MODO 3: OFERTA DESTACADA
   function renderModoOferta(W, H, prod, imgProd, tema) {
     const tagTxt = editTag.value.trim().toUpperCase();
     const titTxt = editTitulo.value.trim().toUpperCase();
     const subTxt = editSubtitulo.value.trim();
     const badgeTxt = editBadgeOferta.value.trim().toUpperCase();
+    const titleScale = Number(rangeTitleScale.value) / 100;
+    const priceScale = Number(rangePriceScale.value) / 100;
 
-    // 1. Cinta superior de borde a borde
     ctx.save();
-    ctx.fillStyle = tema.acentoOferta;
+    if (pillStyleActual === "degradado") {
+      const topGrad = ctx.createLinearGradient(0, 0, W, 145);
+      topGrad.addColorStop(0, tema.acentoOfertaGrad[0]);
+      topGrad.addColorStop(1, tema.acentoOfertaGrad[1]);
+      ctx.fillStyle = topGrad;
+    } else {
+      ctx.fillStyle = tema.acentoOferta;
+    }
     ctx.fillRect(0, 0, W, 145);
     ctx.fillStyle = tema.acentoOfertaTxt;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = `900 54px "Plus Jakarta Sans", sans-serif`;
+    ctx.font = `900 ${Math.round(54 * titleScale)}px "Plus Jakarta Sans", sans-serif`;
     ctx.fillText(tagTxt || "OFERTA ESPECIAL", W / 2, 74);
     ctx.restore();
 
-    // 2. Halo radial luminoso detrás del producto
     const centerY = H * (formatoActual === "historia" ? 0.44 : 0.46);
     const haloR = formatoActual === "historia" ? 780 : 620;
     const halo = ctx.createRadialGradient(W / 2, centerY, 40, W / 2, centerY, haloR);
@@ -1193,21 +1543,19 @@
     ctx.arc(W / 2, centerY, haloR, 0, Math.PI * 2);
     ctx.fill();
 
-    // 3. Anillo esmerilado circular detrás del producto (diferente al cuadrado estándar)
     const ringSize = formatoActual === "historia" ? 1240 : 940;
-    drawFrostedBox(ctx, (W - ringSize) / 2, centerY - ringSize / 2, ringSize, ringSize, ringSize / 2, tema.esOscuro);
+    drawFrostedBox(ctx, (W - ringSize) / 2, centerY - ringSize / 2, ringSize, ringSize, ringSize / 2, tema.esOscuro, true);
 
-    // 4. Título grande arriba del círculo
     ctx.fillStyle = tema.titulo;
     ctx.textAlign = "center";
-    ctx.font = `900 ${titTxt.length > 18 ? 106 : 132}px "Plus Jakarta Sans", sans-serif`;
+    const baseTit = titTxt.length > 18 ? 106 : 132;
+    ctx.font = `900 ${Math.round(baseTit * titleScale)}px "Plus Jakarta Sans", sans-serif`;
     ctx.fillText(titTxt, W / 2, 290);
 
     ctx.fillStyle = tema.subtitulo;
-    ctx.font = `700 62px "Plus Jakarta Sans", sans-serif`;
+    ctx.font = `700 ${Math.round(62 * titleScale)}px "Plus Jakarta Sans", sans-serif`;
     ctx.fillText(subTxt, W / 2, 385);
 
-    // 5. Producto flotando en grande
     if (imgProd) {
       const maxDim = ringSize * 0.84;
       const scale = Math.min(maxDim / imgProd.width, maxDim / imgProd.height);
@@ -1221,15 +1569,14 @@
       ctx.restore();
     }
 
-    // 6. Insignia circular inclinada (¡OFERTA!) en el borde superior derecho
     if (badgeTxt) {
       ctx.save();
       const bx = W - 310;
       const by = centerY - ringSize * 0.34;
       ctx.translate(bx, by);
       ctx.rotate(0.18);
-      ctx.shadowColor = "rgba(0,0,0,0.28)";
-      ctx.shadowBlur = 30;
+      ctx.shadowColor = pillStyleActual === "glow" ? tema.acentoOferta : "rgba(0,0,0,0.28)";
+      ctx.shadowBlur = pillStyleActual === "glow" ? 55 : 30;
       ctx.fillStyle = tema.acentoOferta;
       ctx.beginPath();
       ctx.arc(0, 0, 155, 0, Math.PI * 2);
@@ -1246,16 +1593,26 @@
       ctx.restore();
     }
 
-    // 7. Tarjeta inferior de precio destacado
     const cardW = W - 280;
     const cardH = prod.precioTarjeta ? 360 : 280;
     const cardY = H - cardH - (formatoActual === "historia" ? 360 : 240);
-    drawFrostedBox(ctx, 140, cardY, cardW, cardH, 68, tema.esOscuro);
+    drawFrostedBox(ctx, 140, cardY, cardW, cardH, 68, tema.esOscuro, false);
 
     if (prod.precioTarjeta) {
-      drawPill(ctx, `EFECTIVO / TRANSF: ${formatearPrecio(prod.precio)}`, W / 2, cardY + 115, tema.acentoOferta, tema.acentoOfertaTxt, 74, 76, 30);
+      drawPill(
+        ctx,
+        `EFECTIVO / TRANSF: ${formatearPrecio(prod.precio)}`,
+        W / 2,
+        cardY + 115,
+        tema.acentoOferta,
+        tema.acentoOfertaTxt,
+        Math.round(74 * priceScale),
+        76,
+        30,
+        tema.acentoOfertaGrad
+      );
       ctx.fillStyle = tema.titulo;
-      ctx.font = `800 54px "Plus Jakarta Sans", sans-serif`;
+      ctx.font = `800 ${Math.round(54 * priceScale)}px "Plus Jakarta Sans", sans-serif`;
       ctx.textAlign = "center";
       ctx.fillText(`TARJETA CRÉD / DÉB: ${formatearPrecio(prod.precioTarjeta)}`, W / 2, cardY + 265);
     } else {
@@ -1265,14 +1622,13 @@
       ctx.fillText("PRECIO PROMOCIONAL", W / 2, cardY + 75);
 
       ctx.fillStyle = tema.acentoOferta;
-      ctx.font = `900 148px "Plus Jakarta Sans", sans-serif`;
+      ctx.font = `900 ${Math.round(148 * priceScale)}px "Plus Jakarta Sans", sans-serif`;
       ctx.fillText(formatearPrecio(prod.precio), W / 2, cardY + 195);
     }
 
     dibujarLogo(W, H, formatoActual === "historia" ? 110 : 50);
   }
 
-  // Exportar PNG en máxima resolución (2160px de ancho)
   document.getElementById("btnDescargar").addEventListener("click", () => {
     const prod = productos.find(p => p.id === selectProd.value) || productos[0];
     const nombreArchivo = modoActual === "lista"
@@ -1285,7 +1641,6 @@
     link.click();
   });
 
-  // Inicialización
   poblarCategoriasYProductos();
   requestAnimationFrame(renderLoop);
 </script>
