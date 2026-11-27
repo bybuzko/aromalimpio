@@ -1,1 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudio de Flyers — Aroma Limpio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef5f9;
+      --surface: #ffffff;
+      --primary: #0077b6;
+      --primary-dark: #023e8a;
+      --accent: #38b000;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #dbeafe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
 
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(2, 62, 138, 0.2);
+    }
+    header h1 { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .btn-prices {
+      background: rgba(255,255,255,0.18);
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-prices:hover { background: rgba(255,255,255,0.28); }
+
+    .workspace {
+      max-width: 1120px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tpl-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.15s;
+    }
+    .tpl-btn.active {
+      border-color: var(--primary);
+      background: #e0f2fe;
+    }
+    .tpl-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .tpl-title { font-weight: 800; font-size: 0.9rem; color: var(--text); }
+    .tpl-desc { font-size: 0.76rem; color: var(--muted); }
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: white;
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus { border-color: var(--primary); }
+
+    .btn-export {
+      width: 100%;
+      background: linear-gradient(135deg, #2b9348, var(--accent));
+      color: white;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(56, 176, 0, 0.28);
+      transition: 0.15s;
+    }
+    .btn-export:hover { transform: translateY(-1px); }
+    .btn-export:active { transform: scale(0.98); }
+
+    .preview-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #dbeafe;
+      border-radius: 24px;
+      padding: 24px;
+      min-height: 520px;
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(2, 62, 138, 0.22);
+      background: white;
+    }
+    .sync-pill {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: rgba(255,255,255,0.75);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><span class="material-symbols-rounded">water_drop</span> Estudio Aroma Limpio</h1>
+  <a href="precios.html" class="btn-prices">
+    <span class="material-symbols-rounded" style="font-size:18px;">tune</span> Cambiar Precios
+  </a>
+</header>
+
+<div class="workspace">
+  <!-- Controles -->
+  <div class="panel">
+    <div class="section-label"><span class="material-symbols-rounded" style="font-size:18px;">dashboard</span> 1. Elegí la plantilla</div>
+    <div class="templates-grid" id="listaPlantillas">
+      <button class="tpl-btn active" data-tpl="producto-1x1">
+        <div class="tpl-icon"><span class="material-symbols-rounded">crop_square</span></div>
+        <div>
+          <div class="tpl-title">Producto Individual (1:1)</div>
+          <div class="tpl-desc">Post cuadrado · Foto central + precio pill</div>
+        </div>
+      </button>
+      <button class="tpl-btn" data-tpl="combo-1x1">
+        <div class="tpl-icon"><span class="material-symbols-rounded">inventory_2</span></div>
+        <div>
+          <div class="tpl-title">Combo Doble Precio (1:1)</div>
+          <div class="tpl-desc">Efectivo/Transferencia vs. Tarjeta</div>
+        </div>
+      </button>
+      <button class="tpl-btn" data-tpl="story-9x16">
+        <div class="tpl-icon"><span class="material-symbols-rounded">smartphone</span></div>
+        <div>
+          <div class="tpl-title">Historia / Estado (9:16)</div>
+          <div class="tpl-desc">Vertical para WhatsApp e Instagram</div>
+        </div>
+      </button>
+      <button class="tpl-btn" data-tpl="lista-1x1">
+        <div class="tpl-icon"><span class="material-symbols-rounded">format_list_bulleted</span></div>
+        <div>
+          <div class="tpl-title">Lista por Categoría (1:1)</div>
+          <div class="tpl-desc">Tabla limpia con todos los precios del rubro</div>
+        </div>
+      </button>
+      <button class="tpl-btn" data-tpl="promo-badge-1x1">
+        <div class="tpl-icon"><span class="material-symbols-rounded">local_offer</span></div>
+        <div>
+          <div class="tpl-title">Destacado Oferta Agua (1:1)</div>
+          <div class="tpl-desc">Fondo azul profundo de alto contraste</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="section-label"><span class="material-symbols-rounded" style="font-size:18px;">inventory</span> 2. Contenido</div>
+    <div class="field" id="campoProducto">
+      <label>Seleccionar Producto / Combo</label>
+      <select id="selectProducto"></select>
+    </div>
+
+    <div class="field" id="campoCategoria" style="display:none;">
+      <label>Seleccionar Categoría</label>
+      <select id="selectCategoria"></select>
+    </div>
+
+    <div class="field">
+      <label>Etiqueta superior (opcional)</label>
+      <input type="text" id="inputTag" value="PRECIO DE CONTADO" maxlength="28">
+    </div>
+
+    <button class="btn-export" id="btnDescargar">
+      <span class="material-symbols-rounded">download</span> Descargar PNG Listo
+    </button>
+  </div>
+
+  <!-- Vista Previa Canvas -->
+  <div class="preview-area">
+    <canvas id="flyerCanvas" width="1080" height="1080"></canvas>
+    <div class="sync-pill" id="syncStatus">
+      <span class="material-symbols-rounded" style="font-size:16px;">sync</span> Cargando precios...
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="catalogo.js"></script>
+
+<script>
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const db = firebase.database();
+
+  let productos = JSON.parse(JSON.stringify(CATALOGO_BASE));
+  let plantillaActual = "producto-1x1";
+  const cacheImagenes = {};
+
+  const canvas = document.getElementById("flyerCanvas");
+  const ctx = canvas.getContext("2d");
+  const selectProd = document.getElementById("selectProducto");
+  const selectCat = document.getElementById("selectCategoria");
+  const inputTag = document.getElementById("inputTag");
+
+  // Precargar logo
+  cargarImagen("./img/logo-aroma-limpio.png");
+
+  // Escuchar precios en tiempo real desde Firebase
+  db.ref("aromalimpio/productos").on("value", (snap) => {
+    const data = snap.val();
+    if (data && Array.isArray(data)) {
+      productos = data;
+      document.getElementById("syncStatus").innerHTML =
+        `<span class="material-symbols-rounded" style="font-size:16px;color:#16a34a;">check_circle</span> Precios sincronizados con la nube`;
+    } else {
+      document.getElementById("syncStatus").innerHTML =
+        `<span class="material-symbols-rounded" style="font-size:16px;">info</span> Usando precios base locales`;
+    }
+    poblarSelectores();
+    dibujarFlyer();
+  });
+
+  function poblarSelectores() {
+    const prevProd = selectProd.value;
+    selectProd.innerHTML = productos.map(p =>
+      `<option value="${p.id}">[${p.categoria}] ${p.nombre} — ${p.presentacion} (${formatearPrecio(p.precio)})</option>`
+    ).join("");
+    if (prevProd) selectProd.value = prevProd;
+
+    const cats = [...new Set(productos.map(p => p.categoria))];
+    const prevCat = selectCat.value;
+    selectCat.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join("");
+    if (prevCat) selectCat.value = prevCat;
+  }
+
+  // Cambio de plantilla
+  document.querySelectorAll(".tpl-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tpl-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      plantillaActual = btn.dataset.tpl;
+
+      const esLista = plantillaActual === "lista-1x1";
+      document.getElementById("campoProducto").style.display = esLista ? "none" : "block";
+      document.getElementById("campoCategoria").style.display = esLista ? "block" : "none";
+
+      if (plantillaActual === "combo-1x1") {
+        const primerCombo = productos.find(p => p.categoria === "Combos");
+        if (primerCombo) selectProd.value = primerCombo.id;
+        inputTag.value = "COMBO PILETA";
+      } else if (plantillaActual === "lista-1x1") {
+        inputTag.value = "LISTA ACTUALIZADA";
+      } else {
+        inputTag.value = "PRECIO DE CONTADO";
+      }
+      dibujarFlyer();
+    });
+  });
+
+  selectProd.addEventListener("change", dibujarFlyer);
+  selectCat.addEventListener("change", dibujarFlyer);
+  inputTag.addEventListener("input", dibujarFlyer);
+
+  function cargarImagen(src) {
+    return new Promise((resolve) => {
+      if (cacheImagenes[src]) return resolve(cacheImagenes[src]);
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => { cacheImagenes[src] = img; resolve(img); };
+      img.onerror = () => {
+        if (src !== "./img/placeholder.png") {
+          cargarImagen("./img/placeholder.png").then(resolve);
+        } else {
+          resolve(null);
+        }
+      };
+      img.src = src;
+    });
+  }
+
+  // Utilidad para rectángulos redondeados / pills
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawPill(ctx, text, cx, cy, bgColor, textColor, fontSize = 32, padX = 36, padY = 16) {
+    ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+    const metrics = ctx.measureText(text);
+    const w = metrics.width + padX * 2;
+    const h = fontSize + padY * 2;
+    ctx.fillStyle = bgColor;
+    roundRect(ctx, cx - w / 2, cy - h / 2, w, h, h / 2);
+    ctx.fill();
+    ctx.fillStyle = textColor;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, cx, cy + 2);
+  }
+
+  async function dibujarFlyer() {
+    const esVertical = plantillaActual === "story-9x16";
+    canvas.width = 1080;
+    canvas.height = esVertical ? 1920 : 1080;
+
+    const W = canvas.width;
+    const H = canvas.height;
+    const prod = productos.find(p => p.id === selectProd.value) || productos[0];
+    const tagText = inputTag.value.trim().toUpperCase();
+
+    // Fondo base según plantilla
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    if (plantillaActual === "promo-badge-1x1") {
+      grad.addColorStop(0, "#023e8a");
+      grad.addColorStop(1, "#0096c7");
+    } else {
+      grad.addColorStop(0, "#e0f7fa");
+      grad.addColorStop(0.5, "#f8fdff");
+      grad.addColorStop(1, "#caf0f8");
+    }
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Burbujas decorativas suaves
+    ctx.fillStyle = plantillaActual === "promo-badge-1x1" ? "rgba(255,255,255,0.06)" : "rgba(0, 150, 199, 0.08)";
+    [[140, 180, 110], [940, 240, 150], [180, H - 200, 130], [920, H - 180, 95]].forEach(([bx, by, br]) => {
+      ctx.beginPath();
+      ctx.arc(bx, by, br, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Logo superior o inferior
+    const logo = await cargarImagen("./img/logo-aroma-limpio.png");
+
+    if (plantillaActual === "lista-1x1") {
+      await dibujarPlantillaLista(W, H, tagText, logo);
+      return;
+    }
+
+    const imgProd = await cargarImagen(`./img/${prod.imagen}`);
+    const esOscuro = plantillaActual === "promo-badge-1x1";
+
+    // Tag superior
+    if (tagText) {
+      drawPill(ctx, tagText, W / 2, esVertical ? 170 : 105, esOscuro ? "#38b000" : "#023e8a", "#ffffff", 28, 34, 14);
+    }
+
+    // Título del producto
+    ctx.fillStyle = esOscuro ? "#ffffff" : "#023e8a";
+    ctx.textAlign = "center";
+    ctx.font = `900 ${prod.nombre.length > 20 ? 54 : 66}px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText(prod.nombre.toUpperCase(), W / 2, esVertical ? 280 : 195);
+
+    // Subtítulo / presentación
+    ctx.fillStyle = esOscuro ? "#caf0f8" : "#0077b6";
+    ctx.font = `700 34px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText(prod.presentacion, W / 2, esVertical ? 340 : 250);
+
+    // Contenedor central blanco suave para el producto
+    const boxSize = esVertical ? 680 : 450;
+    const boxY = esVertical ? 420 : 295;
+    ctx.fillStyle = esOscuro ? "rgba(255,255,255,0.96)" : "rgba(255,255,255,0.85)";
+    roundRect(ctx, (W - boxSize) / 2, boxY, boxSize, boxSize, 48);
+    ctx.fill();
+
+    // Imagen del producto centrada
+    if (imgProd) {
+      const pad = 40;
+      const maxDim = boxSize - pad * 2;
+      const scale = Math.min(maxDim / imgProd.width, maxDim / imgProd.height);
+      const iw = imgProd.width * scale;
+      const ih = imgProd.height * scale;
+      ctx.drawImage(imgProd, (W - iw) / 2, boxY + (boxSize - ih) / 2, iw, ih);
+    }
+
+    // Bloque de precios
+    const priceY = esVertical ? 1240 : 835;
+    if (plantillaActual === "combo-1x1" || prod.precioTarjeta) {
+      // Doble pill: Efectivo vs Tarjeta
+      drawPill(ctx, `EFECT / TRANSF: ${formatearPrecio(prod.precio)}`, W / 2, priceY - 25, "#38b000", "#ffffff", 42, 44, 18);
+      drawPill(ctx, `TARJETA CRÉD / DÉB: ${formatearPrecio(prod.precioTarjeta || prod.precio)}`, W / 2, priceY + 65, "#023e8a", "#ffffff", 32, 38, 14);
+    } else {
+      // Pill principal de precio único
+      drawPill(ctx, formatearPrecio(prod.precio), W / 2, priceY + 10, esOscuro ? "#ffbe0b" : "#023e8a", esOscuro ? "#023e8a" : "#ffffff", 74, 64, 22);
+      if (prod.codigo) {
+        ctx.fillStyle = esOscuro ? "#ffffff" : "#64748b";
+        ctx.font = `700 24px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(`CÓD. ${prod.codigo}`, W / 2, priceY + 95);
+      }
+    }
+
+    // Marca / Logo al pie
+    if (logo) {
+      const lw = 210;
+      const lh = (logo.height / logo.width) * lw;
+      ctx.drawImage(logo, (W - lw) / 2, H - lh - (esVertical ? 90 : 32), lw, lh);
+    } else {
+      ctx.fillStyle = esOscuro ? "#ffffff" : "#023e8a";
+      ctx.font = `900 30px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText("AROMA LIMPIO", W / 2, H - 45);
+    }
+  }
+
+  async function dibujarPlantillaLista(W, H, tagText, logo) {
+    const cat = selectCat.value || "Químicos";
+    const items = productos.filter(p => p.categoria === cat).slice(0, 12);
+
+    drawPill(ctx, tagText || "LISTA DE PRECIOS", W / 2, 85, "#38b000", "#ffffff", 24, 30, 12);
+
+    ctx.fillStyle = "#023e8a";
+    ctx.textAlign = "center";
+    ctx.font = `900 58px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText(cat.toUpperCase(), W / 2, 165);
+
+    // Tarjeta blanca de lista
+    ctx.fillStyle = "#ffffff";
+    roundRect(ctx, 70, 205, W - 140, 740, 36);
+    ctx.fill();
+
+    let y = 265;
+    const step = Math.min(58, Math.floor(660 / Math.max(items.length, 1)));
+
+    items.forEach((item, idx) => {
+      if (idx % 2 === 0) {
+        ctx.fillStyle = "#f1f8fe";
+        roundRect(ctx, 95, y - 34, W - 190, step - 6, 14);
+        ctx.fill();
+      }
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#0f172a";
+      ctx.font = `800 26px "Plus Jakarta Sans", sans-serif`;
+      const titulo = `${item.nombre} (${item.presentacion})`;
+      ctx.fillText(titulo.length > 36 ? titulo.slice(0, 35) + "…" : titulo, 120, y);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#0077b6";
+      ctx.font = `900 28px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText(formatearPrecio(item.precio), W - 120, y);
+
+      y += step;
+    });
+
+    if (logo) {
+      const lw = 180;
+      const lh = (logo.height / logo.width) * lw;
+      ctx.drawImage(logo, (W - lw) / 2, H - lh - 24, lw, lh);
+    }
+  }
+
+  // Exportar PNG limpio
+  document.getElementById("btnDescargar").addEventListener("click", () => {
+    const prod = productos.find(p => p.id === selectProd.value) || productos[0];
+    const nombreArchivo = plantillaActual === "lista-1x1"
+      ? `aroma-limpio-lista-${selectCat.value.toLowerCase()}.png`
+      : `aroma-limpio-${prod.id}-${plantillaActual}.png`;
+
+    const link = document.createElement("a");
+    link.download = nombreArchivo;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+
+  // Render inicial inmediato mientras conecta Firebase
+  poblarSelectores();
+  dibujarFlyer();
+</script>
+</body>
+</html>
